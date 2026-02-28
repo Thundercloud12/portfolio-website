@@ -1,0 +1,106 @@
+
+
+{
+  "profile": {
+    "name": "Keerthan Poojary",
+    "title": "Software Intern",
+    "specialty": "GenAI,ML and high performance backend",
+    "location": "India, India",
+    "status": "Available for projects",
+    "bio": "Building AI Agents, learning deep learning and passionate about building backend services",
+    "photo": "/keerthan.jpg",
+    "timezone": "IST",
+    "initials": "AR",
+    "brandName": "keerthan.tech",
+    "contactEmail": "poojarykeerthan163@gmail.com",
+    "contactCta": "Let's build something together"
+  },
+  "stack": [
+    { "name": "TypeScript", "cat": "Lang",     "simpleIcon": "siTypescript" },
+    { "name": "Python",     "cat": "Lang",     "simpleIcon": "siPython" },
+    { "name": "React.js",   "cat": "Frontend", "simpleIcon": "siReact" },
+    { "name": "Next.js",    "cat": "Frontend", "simpleIcon": "siNextdotjs" },
+    { "name": "FastAPI",    "cat": "Backend",  "simpleIcon": "siFastapi" },
+    { "name": "PostgreSQL", "cat": "DB",       "simpleIcon": "siPostgresql" },
+    { "name": "Docker",     "cat": "DevOps",   "simpleIcon": "siDocker" },
+    { "name": "PyTorch",    "cat": "AI",       "simpleIcon": "siPytorch" },
+    { "name": "LangChain",  "cat": "AI",       "simpleIcon": "siLangchain" }
+  ],
+  "experience": [
+    {
+      "id": "TC-0",
+      "company": "Jarnox",
+      "logo": "/jarnox_logo.jpeg",
+      "role": "Software Intern",
+      "period": "August-2025 — Present",
+      "description": "Software Engineer focused on building high-performance backend systems, data-driven trading tools, and automation pipelines in FinTech.",
+      "highlights": [
+  "Built scalable FastAPI-based REST APIs and automated data pipelines for high-throughput financial applications",
+  "Developed a rule-based algorithmic trading system using Python and C++ with options chain analysis for actionable insights",
+  "Designed an interactive trading dashboard and web scraping pipelines to visualize market data and improve efficiency"
+],
+      "techStack": [
+        { "name": "Python",     "simpleIcon": "siPython" },
+        { "name": "FastAPI",    "simpleIcon": "siFastapi" },
+        { "name": "React.js",   "simpleIcon": "siReact" },
+        { "name": "PostgreSQL", "simpleIcon": "siPostgresql" }
+      ]
+    },
+    {
+      "id": "FE-1",
+      "company": "TSEC Developers Club",
+      "logo": "/devs_club_tsec_logo.jpeg",
+      "role": "Web Developer",
+      "period": "Jul-2025-Present",
+      "description": "Frontend Developer contributing to improving performance, stability, and user experience of a production-grade developer community website.",
+      "highlights": [
+        "Resolved frontend issues and optimized performance to improve stability, load times, and overall user experience",
+        "Refactored components and enhanced code quality for better maintainability of the Next.js application"],
+      "techStack": [
+        { "name": "TypeScript", "simpleIcon": "siTypescript" },
+        { "name": "PostgreSQL", "simpleIcon": "siPostgresql" },
+        { "name": "Docker",     "simpleIcon": "siDocker" }
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "name": "RELIX",
+      "desc": "LLM-powered analytics engine that converts natural language queries into SQL with autonomous reasoning, multi-turn context, and intelligent data insights.",
+      "image": "/proj-1.png",
+      "tags": [
+        { "name": "FastAPI", "simpleIcon": "siFastapi" },
+        { "name": "LangGraph", "simpleIcon": null },
+        { "name": "DuckDB", "simpleIcon": "siDuckdb" },
+        { "name": "Gemini", "simpleIcon": "siGoogle" },
+        { "name": "Next.js", "simpleIcon": "siNextdotjs" },
+        { "name": "TypeScript", "simpleIcon": "siTypescript" },
+        { "name": "PostgreSQL", "simpleIcon": "siPostgresql" },
+        { "name": "Supabase", "simpleIcon": "siSupabase" }
+      ],
+      "link": "https://relix.keerthanpoojary.tech/"
+    },
+    {
+    "name": "Devs-Network",
+    "desc": "Real-time developer collaboration platform featuring live coding rooms, AI-driven moderation, and scalable social interactions.",
+    "image": "/project-2.png",
+    "tags": [
+        { "name": "Next.js", "simpleIcon": "siNextdotjs" },
+        { "name": "NextAuth.js", "simpleIcon": null },
+        { "name": "ImageKit", "simpleIcon": null },
+        { "name": "Gemini AI", "simpleIcon": "siGoogle" },
+        { "name": "Monaco Editor", "simpleIcon": null },
+        { "name": "Redis", "simpleIcon": "siRedis" },
+        { "name": "Tailwind CSS", "simpleIcon": "siTailwindcss" },
+        { "name": "DaisyUI", "simpleIcon": null },
+        { "name": "Aceternity UI", "simpleIcon": null }
+    ],
+    "link": "https://devs-network.vercel.app/"
+    }
+  ],
+  "socials": [
+    { "label": "GitHub",   "simpleIcon": "siGithub",   "href": "https://github.com/Thundercloud12" },
+    { "label": "Twitter",  "simpleIcon": "siLeetcode",  "href": "https://leetcode.com/u/Thunde/" },
+    { "label": "LinkedIn", "simpleIcon": "siLinkedin", "href": "https://www.linkedin.com/in/keerthan-poojary-a33639255/" }
+  ]
+}

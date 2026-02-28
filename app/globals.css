@@ -24,3 +24,14 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+/* Tech icon hover effect */
+.tech-icon {
+  opacity: 0.85;
+  transition: all 0.2s ease;
+}
+
+.group:hover .tech-icon {
+  opacity: 1;
+  transform: scale(1.15);
+}
