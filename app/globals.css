@@ -1,27 +1,89 @@
 @import "tailwindcss";
 
+/* ─── Theme Tokens ──────────────────────────────────────────── */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: #F4F0EA;
+  --surface: #ffffff;
+  --surface-alt: #F4F0EA;
+  --border: #1A1A1A;
+  --text: #1A1A1A;
+  --shadow: #1A1A1A;
+  /* Inverted elements (hero DIGITAL block) */
+  --inv-bg: #1A1A1A;
+  --inv-text: #F4F0EA;
+  /* Exp active card left panel bg */
+  --exp-active-bg: #1A1A1A;
+  /* Project tag */
+  --tag-bg: #1A1A1A;
+  --tag-text: #ffffff;
+  /* Company name color in inactive exp cards */
+  --company-color: #FF5722;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+html[data-theme="dark"] {
+  --bg: #000000;
+  --surface: #111111;
+  --surface-alt: #000000;
+  --border: #ffffff;
+  --text: #F4F0EA;
+  --shadow: #ffffff;
+  --inv-bg: #ffffff;
+  --inv-text: #000000;
+  --exp-active-bg: #000000;
+  --tag-bg: #ffffff;
+  --tag-text: #000000;
+  --company-color: #FFD700;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ─── Brutalist Shadow Utilities ────────────────────────────── */
+.bs-4 {
+  box-shadow: 4px 4px 0px 0px var(--shadow);
+}
+
+.bs-6 {
+  box-shadow: 6px 6px 0px 0px var(--shadow);
+}
+
+.bs-8 {
+  box-shadow: 8px 8px 0px 0px var(--shadow);
+}
+
+.bs-12 {
+  box-shadow: 12px 12px 0px 0px var(--shadow);
+}
+
+.bs-16 {
+  box-shadow: 16px 16px 0px 0px var(--shadow);
+}
+
+/* Active experience card gets a larger shadow */
+.bs-active {
+  box-shadow: 16px 16px 0px 0px var(--shadow);
+}
+
+/* Hover shadow upgrades */
+.hover\:bs-6:hover {
+  box-shadow: 6px 6px 0px 0px var(--shadow);
+}
+
+.hover\:bs-10:hover {
+  box-shadow: 10px 10px 0px 0px var(--shadow);
+}
+
+.hover\:bs-12:hover {
+  box-shadow: 12px 12px 0px 0px var(--shadow);
+}
+
+.hover\:bs-16:hover {
+  box-shadow: 16px 16px 0px 0px var(--shadow);
+}
+
+/* ─── Outer Frame ────────────────────────────────────────────── */
+.theme-frame {
+  border-color: var(--border);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
 
