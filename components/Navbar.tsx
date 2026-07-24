@@ -1,152 +1,123 @@
 "use client";
 
+import React, { useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
-import { useState, useEffect } from "react";
-import { Mail, Menu, X, Sun, Moon } from "lucide-react";
 import portfolioData from "@/lib/data.json";
-import { useTheme } from "@/components/ThemeProvider";
-
-const navLinks = [
-  { label: "SYS.EXPERIENCE", href: "#experience" },
-  { label: "TECH.STACK", href: "#stack" },
-  { label: "PORTFOLIO.DIR", href: "#projects" },
-];
 
 export default function Navbar() {
-  const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const { theme, toggleTheme } = useTheme();
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20);
-    window.addEventListener("scroll", onScroll);
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  useEffect(() => {
-    const onResize = () => { if (window.innerWidth >= 768) setMobileOpen(false); };
-    window.addEventListener("resize", onResize);
-    return () => window.removeEventListener("resize", onResize);
-  }, []);
+  const { profile } = portfolioData;
 
   const handleNav = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
-    e.preventDefault();
-    setMobileOpen(false);
-    const id = href.replace("#", "");
-    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+    if (href.startsWith("#")) {
+      e.preventDefault();
+      setMobileOpen(false);
+      const targetId = href.replace("#", "");
+      const elem = document.getElementById(targetId);
+      if (elem) {
+        elem.scrollIntoView({ behavior: "smooth" });
+      }
+    }
   };
 
   return (
-    <>
-      <nav
-        style={{
-          backgroundColor: "var(--bg)",
-          borderBottomColor: scrolled ? "var(--border)" : "transparent",
-          boxShadow: scrolled ? "0px 8px 0px 0px var(--shadow)" : "none",
-        }}
-        className={`fixed inset-x-0 top-0 z-50 font-mono border-b-[6px] transition-none ${scrolled ? "py-3" : "py-4"}`}
-      >
-        <div className="mx-auto flex max-w-5xl items-center justify-between px-4 sm:px-6">
+    <header className="fixed top-0 left-0 w-full z-50 bg-[#fbf9f5]/80 backdrop-blur-xl border-b border-[#747878]/10 h-16 flex items-center">
+      <div className="flex justify-between items-center w-full px-margin-edge max-w-container-max mx-auto">
+        <Link
+          className="font-headline-md text-xl md:text-2xl font-bold tracking-tighter text-[#000000] hover:text-[#b41d11] transition-colors"
+          href="#hero"
+          onClick={(e) => handleNav(e, "#hero")}
+        >
+          {profile.name.toUpperCase()}
+        </Link>
 
-          {/* Logo */}
-          <Link href="/" className="group flex items-center gap-3 transition-transform hover:-translate-y-1">
-            <div
-              style={{ borderColor: "var(--border)" }}
-              className="bs-4 flex h-9 w-9 items-center justify-center border-4 bg-[#FFE66D] transition-all group-hover:bg-[#4ECDC4]"
-            >
-              <Image src="/logo.png" alt={portfolioData.profile.brandName} width={22} height={22} className="object-contain" />
-            </div>
-            <span style={{ color: "var(--text)" }} className="text-lg font-black uppercase tracking-tighter">
-              {portfolioData.profile.brandName}_
-            </span>
-          </Link>
-
-          {/* Desktop Nav */}
-          <div
-            style={{ borderColor: "var(--border)", backgroundColor: "var(--surface)" }}
-            className="bs-4 hidden items-center gap-1 border-4 p-1 md:flex"
+        {/* Desktop Nav */}
+        <nav className="hidden md:flex gap-10 items-center">
+          <a
+            className="text-[#b41d11] font-bold border-b-2 border-[#b41d11] font-body-md text-body-md"
+            href="#hero"
+            onClick={(e) => handleNav(e, "#hero")}
           >
-            {navLinks.map(({ label, href }) => (
-              <a
-                key={label}
-                href={href}
-                onClick={(e) => handleNav(e, href)}
-                style={{ color: "var(--text)" }}
-                className="border-2 border-transparent px-3 py-2 text-xs font-bold uppercase transition-colors hover:border-[var(--border)] hover:bg-[#4ECDC4] hover:text-white"
-              >
-                {label}
-              </a>
-            ))}
-          </div>
+            Pathways
+          </a>
+          <a
+            className="text-[#444748] hover:text-[#000000] transition-colors font-body-md text-body-md"
+            href="#projects"
+            onClick={(e) => handleNav(e, "#projects")}
+          >
+            Gallery
+          </a>
+          <a
+            className="text-[#444748] hover:text-[#000000] transition-colors font-body-md text-body-md"
+            href="#experience"
+            onClick={(e) => handleNav(e, "#experience")}
+          >
+            Chronicle
+          </a>
+          <a
+            className="text-[#444748] hover:text-[#000000] transition-colors font-body-md text-body-md"
+            href={`mailto:${profile.contactEmail}`}
+          >
+            Contact
+          </a>
+          <a
+            href={`mailto:${profile.contactEmail}`}
+            className="bg-[#000000] text-[#ffffff] px-6 py-2 scale-95 active:scale-90 hover:bg-[#b41d11] transition-all font-label-sm text-label-sm uppercase tracking-widest inline-block"
+          >
+            Hire Me
+          </a>
+        </nav>
 
-          <div className="flex items-center gap-2 sm:gap-3">
-            {/* Theme Toggle */}
-            <button
-              onClick={toggleTheme}
-              aria-label="Toggle theme"
-              title={theme === "dark" ? "Switch to Light" : "Switch to Dark"}
-              style={{ borderColor: "var(--border)", backgroundColor: "var(--surface)", color: "var(--text)" }}
-              className="bs-4 flex h-10 w-10 items-center justify-center border-4 transition-all hover:bg-[#FFE66D] hover:text-black"
-            >
-              {theme === "dark"
-                ? <Sun size={18} strokeWidth={3} />
-                : <Moon size={18} strokeWidth={3} />
-              }
-            </button>
+        {/* Mobile Hamburger */}
+        <button
+          onClick={() => setMobileOpen(!mobileOpen)}
+          className="md:hidden text-[#000000] p-2 focus:outline-none"
+          aria-label="Toggle menu"
+        >
+          <span className="material-symbols-outlined text-2xl">
+            {mobileOpen ? "close" : "menu"}
+          </span>
+        </button>
+      </div>
 
-            {/* Desktop CTA */}
-            <a
-              href={`mailto:${portfolioData.profile.contactEmail}`}
-              style={{ borderColor: "var(--border)", backgroundColor: "#FF6B35" }}
-              className="bs-4 hidden items-center gap-2 border-4 px-5 py-2 text-sm font-black uppercase text-white transition-all hover:-translate-y-1 hover:translate-x-1 active:translate-x-0 active:translate-y-0 active:shadow-none md:flex"
-            >
-              <Mail size={16} strokeWidth={3} />
-              CONTACT
-            </a>
-
-            {/* Mobile Hamburger */}
-            <button
-              onClick={() => setMobileOpen((o) => !o)}
-              aria-label="Toggle menu"
-              style={{ borderColor: "var(--border)", backgroundColor: "var(--surface)", color: "var(--text)" }}
-              className="bs-4 flex h-10 w-10 items-center justify-center border-4 transition-all hover:bg-[#4ECDC4] hover:text-white md:hidden"
-            >
-              {mobileOpen ? <X size={20} strokeWidth={3} /> : <Menu size={20} strokeWidth={3} />}
-            </button>
-          </div>
+      {/* Mobile Menu Dropdown */}
+      {mobileOpen && (
+        <div className="md:hidden absolute top-16 left-0 w-full bg-[#fbf9f5] border-b border-[#747878]/20 px-6 py-6 flex flex-col gap-5 shadow-xl">
+          <a
+            className="text-[#b41d11] font-bold text-lg font-body-md"
+            href="#hero"
+            onClick={(e) => handleNav(e, "#hero")}
+          >
+            Pathways
+          </a>
+          <a
+            className="text-[#1b1c1a] hover:text-[#b41d11] font-bold text-lg font-body-md"
+            href="#projects"
+            onClick={(e) => handleNav(e, "#projects")}
+          >
+            Gallery
+          </a>
+          <a
+            className="text-[#1b1c1a] hover:text-[#b41d11] font-bold text-lg font-body-md"
+            href="#experience"
+            onClick={(e) => handleNav(e, "#experience")}
+          >
+            Chronicle
+          </a>
+          <a
+            className="text-[#1b1c1a] hover:text-[#b41d11] font-bold text-lg font-body-md"
+            href={`mailto:${profile.contactEmail}`}
+          >
+            Contact
+          </a>
+          <a
+            href={`mailto:${profile.contactEmail}`}
+            className="bg-[#000000] text-[#ffffff] text-center py-3 font-label-sm text-label-sm uppercase tracking-widest hover:bg-[#b41d11] transition-colors mt-2"
+          >
+            Hire Me
+          </a>
         </div>
-
-        {/* Mobile Dropdown */}
-        {mobileOpen && (
-          <div
-            style={{ borderTopColor: "var(--border)", backgroundColor: "var(--bg)" }}
-            className="border-t-4 px-4 pb-4 pt-3 md:hidden"
-          >
-            <div className="flex flex-col gap-2">
-              {navLinks.map(({ label, href }) => (
-                <a
-                  key={label}
-                  href={href}
-                  onClick={(e) => handleNav(e, href)}
-                  style={{ borderColor: "var(--border)", backgroundColor: "var(--surface)", color: "var(--text)" }}
-                  className="bs-4 border-4 px-4 py-3 text-sm font-bold uppercase transition-colors hover:bg-[#4ECDC4] hover:text-white"
-                >
-                  {label}
-                </a>
-              ))}
-              <a
-                href={`mailto:${portfolioData.profile.contactEmail}`}
-                style={{ borderColor: "var(--border)", backgroundColor: "#FF6B35" }}
-                className="bs-4 mt-2 flex items-center justify-center gap-2 border-4 px-4 py-3 text-sm font-black uppercase text-white"
-              >
-                <Mail size={16} strokeWidth={3} />
-                EXECUTE_CONTACT
-              </a>
-            </div>
-          </div>
-        )}
-      </nav>
-    </>
+      )}
+    </header>
   );
 }
