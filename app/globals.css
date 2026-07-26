@@ -93,23 +93,14 @@ body {
   background-size: cover;
   background-position: center;
   mix-blend-mode: multiply;
-  opacity: 0.12;
+  opacity: 0.32;
 }
 
 .japanese-watermark {
   user-select: none;
   pointer-events: none;
-  opacity: 0.15;
+  opacity: 0.22;
   letter-spacing: 0.5em;
-}
-
-.reveal-on-hover img {
-  filter: grayscale(100%);
-  transition: filter 0.5s ease;
-}
-
-.reveal-on-hover:hover img {
-  filter: grayscale(0%);
 }
 
 .thin-border {
@@ -126,19 +117,4 @@ body {
 
 ::-webkit-scrollbar-thumb {
   background: #000000;
-}
-
-@keyframes marquee {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
-}
-
-.animate-marquee {
-  display: flex;
-  animation: marquee 25s linear infinite;
-  width: fit-content;
-}
-
-.animate-marquee:hover {
-  animation-play-state: paused;
 }

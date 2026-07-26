@@ -3,7 +3,6 @@
 import React, { useEffect, useState } from "react";
 import portfolioData from "@/lib/data.json";
 
-type StackItem = { name: string; cat: string; simpleIcon?: string };
 type TechItem = { name: string; simpleIcon?: string | null };
 type ExperienceItem = {
   id: string;
@@ -29,9 +28,8 @@ type SocialItem = {
 };
 
 export default function PortfolioComponent() {
-  const { profile, stack, experience, projects, socials } = portfolioData as unknown as {
+  const { profile, experience, projects, socials } = portfolioData as unknown as {
     profile: typeof portfolioData.profile;
-    stack: StackItem[];
     experience: ExperienceItem[];
     projects: ProjectItem[];
     socials: SocialItem[];
@@ -72,7 +70,71 @@ export default function PortfolioComponent() {
     return () => window.removeEventListener("mousemove", handleMouseMove);
   }, []);
 
-  const marqueeItems = [...stack, ...stack, ...stack];
+  // Six Paths Character Gallery Data
+  const sixPaths = [
+    {
+      id: "deva",
+      number: "01",
+      name: "Deva Path",
+      kanji: "天道",
+      quote: "The core of absolute control and celestial dominance.",
+      image:
+        "https://lh3.googleusercontent.com/aida-public/AB6AXuBQkHLgJu8KNaQyeC7uKc6nLsk4vGnhhvpZbfQtOZy-8m6oUdAcBNDlQ4muFRM57XRvv6_9QqLAzMcWIWv-DGfYG-ImuKxGZajwKqypBuxBDRNNy3Pas6lRTND6JVNWt1OU-RvoVAPOWRoSug3JoCV9WLqZaiVOncrP8OnbuNOHp3JETw0PUZ0pW0F0wBfzBV5M-MOFxXKl_XkuWDMaHu5kQgXH9AriEZnppyZzSO7K5zpxn2KhQzZdrkQ-ce8MSK_tl2Icj6Id2fE",
+      tech: ["GenAI", "LLMs", "LangChain", "PyTorch", "OpenAI"],
+    },
+    {
+      id: "asura",
+      number: "02",
+      name: "Asura Path",
+      kanji: "修羅道",
+      quote: "Weaponized architecture and mechanical precision.",
+      image:
+        "https://lh3.googleusercontent.com/aida-public/AB6AXuBqSTbpJ8bJHqRoNFYMnOa1gNQ7xks7evMky1ZqhBXhsjlBTurLffRrYfefUG1LThQSmv3odhblrTJmumi7B70be3WcII5_-vLNdCduAH-l2N6rZ80K96k7kvn_fz3Z1rEXQB6Lkg7aBEn7YJqGR9gsGRl7oKmoPMJPaLl7EEB9vjXCGbkcrbbAZQUSl2ChqsxBa8d9wIWsfgczVE3LwEBM8G6_5lL33ZwwYeNzlQI9-CUc9YtVTk2g1elcsSIBvHeB4q0Ysd4Jrts",
+      tech: ["Backend Architecture", "FastAPI", "Python", "Docker"],
+    },
+    {
+      id: "human",
+      number: "03",
+      name: "Human Path",
+      kanji: "人間道",
+      quote: "Extraction of knowledge and fundamental logic processing.",
+      image:
+        "https://lh3.googleusercontent.com/aida-public/AB6AXuC9hNNBwypT3inqxhcpCN5opaTjVwFKKqNkEnC5OskuG0_Fl9WrvbLbe5yAe6F-w7_1vfN63TihCfDVCmkTgRSnmPuQNAg4A3wg8EhuQtxTUyrVGCF1shREoaQRUAY1QSfFQoai6vYKRpL4pGq2KJjnJKNFl51YtSPu6BCm83eWghANROHVinjFl3sw3A2iTw2E6TJ4c6-Cob3cAXSBoUGC7yXipl05kfheVZkKogdyizGiZS1op61PCkvwpTs9cTMacaL2R7Pb3W4",
+      tech: ["Core Logic", "TypeScript", "JavaScript", "C++", "Problem Solving"],
+    },
+    {
+      id: "animal",
+      number: "04",
+      name: "Animal Path",
+      kanji: "畜生道",
+      quote: "Summoning scale and orchestrating complex environments.",
+      image:
+        "https://lh3.googleusercontent.com/aida-public/AB6AXuBi3Yv8j13Epid0QKkCejaZFDtBtuxrFMrgyurMNMAtNMEC8W2evrfbSJ845b9vJ5m_OkzJrPQp7O50AxnTN0aKCNPUPdhMr4REf5MtqfD4KDiOQu-M7sxIJzCNy9IdSvfzLLHGgStxtbEyYk6Td4zkfA3Yi6xVn8BiQKiUyJJgCW5ttJm-tosTLdu5ueuqZ05AGGlxSA_AkUGTRbHVFL2AVbMfQBDcqrwescjlwQGcNP1yzMUJ_AbV3w4luwJ1pJyJqbX5TF0JH00",
+      tech: ["Infrastructure", "PostgreSQL", "Redis", "Cloud Services", "AWS"],
+    },
+    {
+      id: "preta",
+      number: "05",
+      name: "Preta Path",
+      kanji: "餓鬼道",
+      quote: "Total absorption of inefficiency and security hardening.",
+      image:
+        "https://lh3.googleusercontent.com/aida-public/AB6AXuDIO58a7pjIceKqoig1f5v9wTOuOsEiMAM2ojbh8jNBNt35fSln2mJchoy87BcHwSMcLU1jvaEHBytc4tUNkrZOSiYduJukA1aIzuA0P7HAe1581ZfoM6NcoIwU4TLJP7ahq-N_nHPs0wZPQ8G_ns5qINBd_KmcW-FPQ8il2-dNKhq5Ksl2s_NxTnXRkHvsBp01mDA_nOgqE4jBPO584WcTvhs44iVX422ycTBXUkKCGQsCoorgKVTKF42IPjt_X0hQVzjqOQ0Cgs8",
+      tech: ["Performance Optimization", "Security", "System Design"],
+    },
+    {
+      id: "naraka",
+      number: "06",
+      name: "Naraka Path",
+      kanji: "地獄道",
+      quote: "Restoration of interface and final user experience manifestation.",
+      image:
+        "https://lh3.googleusercontent.com/aida-public/AB6AXuBOAr6cw49CFFyVoXBp55fOyQ-ZaQ1Ndk_6MBmDnIfNYr4nFPsZqleTNVsCEyLVpbsduGLknzU7NTWxZqj1G0VcLT0pYLXqJqBbWm6Io2yjZl-pi1uY5A1Bo_1mOZSOouA6Ghv-epFdov9JIGvcj0OAdEvozh1UVXSsAcSOm5MVBivTk18XmJFDgCArXm83Nn9XbMFnHIl8vhsbgOvcItFoj8CHFg-f0QIVltztdgfnwhpfcnG2y9ic91x6wQ0hT2nsbZo7PBv1BBI",
+      tech: ["Frontend", "React.js", "Next.js", "Tailwind CSS"],
+    },
+  ];
+
+  const [activePathId, setActivePathId] = useState<string | null>(null);
 
   return (
     <div className="relative z-10 font-body">
@@ -176,27 +238,102 @@ export default function PortfolioComponent() {
           </div>
         </section>
 
-        {/* Section 2: The Six Paths (Tech Stack Marquee) */}
-        <section className="py-16 md:py-24 bg-[#000000] text-[#ffffff]" id="stack">
-          <div className="px-margin-edge max-w-container-max mx-auto flex flex-col lg:flex-row items-start lg:items-center gap-8 lg:gap-12 overflow-hidden">
-            <div className="flex items-center gap-4 shrink-0">
-              <span className="vertical-rl font-headline-lg text-headline-lg text-[#858383] opacity-30">六道</span>
-              <h2 className="font-headline-lg text-headline-lg uppercase whitespace-nowrap text-[#ffffff]">
-                The Six <br /> Paths
+        {/* Section 2: Technical Prowess & The Six Paths Character Gallery */}
+        <section className="py-20 md:py-28 bg-[#fbf9f5] border-y border-[#747878]/20 relative z-10" id="stack">
+          <div className="px-margin-edge max-w-container-max mx-auto">
+            {/* Section Title Header */}
+            <div className="flex flex-col items-center text-center mb-16">
+              <div className="inline-flex items-center gap-3 mb-3">
+                <span className="h-1.5 w-1.5 bg-[#b41d11]" />
+                <span className="font-label-sm text-xs text-[#b41d11] uppercase tracking-[0.3em] font-bold">
+                  TECHNICAL PROWESS // STACK ARCHITECTURE
+                </span>
+                <span className="h-1.5 w-1.5 bg-[#b41d11]" />
+              </div>
+              <h2 className="font-display-lg text-4xl sm:text-5xl md:text-6xl text-[#000000] uppercase tracking-wider font-bold">
+                The Six Paths
               </h2>
+              <p className="font-body-md text-[#444748] max-w-xl mt-3 text-base md:text-lg">
+                Hover over any path to invoke and inspect its specialized tech stack architecture.
+              </p>
             </div>
 
-            <div className="w-full relative py-6 overflow-hidden">
-              <div className="flex gap-12 md:gap-16 animate-marquee whitespace-nowrap items-center py-4">
-                {marqueeItems.map((item, idx) => (
-                  <React.Fragment key={idx}>
-                    <span className="font-display-lg text-2xl md:text-4xl lg:text-5xl opacity-40 hover:opacity-100 transition-opacity cursor-default text-[#ffffff]">
-                      {item.name}
-                    </span>
-                    <span className="w-3 h-3 md:w-4 md:h-4 bg-[#b41d11] shrink-0" />
-                  </React.Fragment>
-                ))}
-              </div>
+            {/* 6 Path Character Cards Grid */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-6">
+              {sixPaths.map((path) => {
+                const isActive = activePathId === path.id;
+                return (
+                  <div
+                    key={path.id}
+                    onClick={() => setActivePathId(isActive ? null : path.id)}
+                    className={`group relative cursor-pointer bg-[#f5f3ef] border border-[#747878]/20 p-4 transition-all duration-500 flex flex-col justify-between hover:border-[#b41d11] hover:shadow-xl hover:-translate-y-1.5 ${
+                      isActive ? "border-[#b41d11] bg-[#ffffff] shadow-lg" : ""
+                    }`}
+                  >
+                    <div>
+                      {/* Character Artwork Frame */}
+                      <div className="relative aspect-[4/5] w-full overflow-hidden bg-[#000000] mb-4 border border-[#000000]/10">
+                        <img
+                          src={path.image}
+                          alt={path.name}
+                          className="w-full h-full object-cover grayscale-[25%] opacity-90 group-hover:grayscale-0 group-hover:opacity-100 group-hover:scale-110 transition-all duration-700 ease-out"
+                        />
+                        {/* Hover Overlay Gradient */}
+                        <div className="absolute inset-0 bg-gradient-to-t from-[#000000]/60 via-transparent to-transparent opacity-40 group-hover:opacity-10 transition-opacity" />
+                        
+                        {/* Kanji Badge */}
+                        <div className="absolute top-2 right-2 px-2 py-1 bg-[#000000]/80 backdrop-blur-sm text-[#ffffff] font-label-sm text-[10px] tracking-widest border border-[#ffffff]/20">
+                          {path.kanji}
+                        </div>
+
+                        {/* Path Number Badge */}
+                        <div className="absolute bottom-2 left-2 font-label-sm text-xs text-[#ffffff] font-bold tracking-widest bg-[#b41d11] px-2 py-0.5">
+                          {path.number}
+                        </div>
+                      </div>
+
+                      {/* Header */}
+                      <div className="flex justify-between items-baseline border-b border-[#000000]/10 pb-2">
+                        <h3 className="font-headline-md text-xl font-bold text-[#000000] group-hover:text-[#b41d11] transition-colors uppercase tracking-tight">
+                          {path.name}
+                        </h3>
+                        <span className="font-label-sm text-xs text-[#747878]">
+                          {path.number}
+                        </span>
+                      </div>
+                    </div>
+
+                    {/* Smooth Tech Stack Reveal Container on Hover / Active */}
+                    <div
+                      className={`overflow-hidden transition-all duration-500 ease-in-out ${
+                        isActive
+                          ? "max-h-96 opacity-100 mt-4"
+                          : "max-h-0 opacity-0 group-hover:max-h-96 group-hover:opacity-100 group-hover:mt-4"
+                      }`}
+                    >
+                      {/* Quote */}
+                      <p className="font-body-md text-xs italic text-[#444748] border-l-2 border-[#b41d11] pl-3 mb-4 leading-relaxed">
+                        &ldquo;{path.quote}&rdquo;
+                      </p>
+
+                      {/* Tech Stack Pills */}
+                      <div className="flex flex-wrap gap-1.5">
+                        {path.tech.map((t) => (
+                          <span
+                            key={t}
+                            className="px-2.5 py-1 bg-[#000000] text-[#ffffff] font-label-sm text-[11px] font-bold tracking-wider hover:bg-[#b41d11] hover:scale-105 transition-all cursor-default"
+                          >
+                            {t}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+
+                    {/* Bottom Red Accent Indicator */}
+                    <div className="w-full h-0.5 bg-[#747878]/20 mt-3 group-hover:bg-[#b41d11] transition-colors" />
+                  </div>
+                );
+              })}
             </div>
           </div>
         </section>
