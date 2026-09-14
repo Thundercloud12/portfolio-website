@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import Image from "next/image";
 import portfolioData from "@/lib/data.json";
 
 type TechItem = { name: string; simpleIcon?: string | null };
@@ -17,9 +18,22 @@ type ExperienceItem = {
 type ProjectItem = {
   name: string;
   desc: string;
-  image: string;
+  image: string | null;
   tags: TechItem[];
+  link?: string | null;
+  github?: string | null;
+};
+type OssContribution = {
+  id: string;
+  org: string;
+  role: string;
+  description: string;
   link: string;
+};
+type Achievement = {
+  id: string;
+  title: string;
+  org: string;
 };
 type SocialItem = {
   label: string;
@@ -28,10 +42,12 @@ type SocialItem = {
 };
 
 export default function PortfolioComponent() {
-  const { profile, experience, projects, socials } = portfolioData as unknown as {
+  const { profile, experience, projects, ossContributions, achievements, socials } = portfolioData as unknown as {
     profile: typeof portfolioData.profile;
     experience: ExperienceItem[];
     projects: ProjectItem[];
+    ossContributions: OssContribution[];
+    achievements: Achievement[];
     socials: SocialItem[];
   };
 
@@ -77,20 +93,18 @@ export default function PortfolioComponent() {
       number: "01",
       name: "Deva Path",
       kanji: "天道",
-      quote: "The core of absolute control and celestial dominance.",
-      image:
-        "https://lh3.googleusercontent.com/aida-public/AB6AXuBQkHLgJu8KNaQyeC7uKc6nLsk4vGnhhvpZbfQtOZy-8m6oUdAcBNDlQ4muFRM57XRvv6_9QqLAzMcWIWv-DGfYG-ImuKxGZajwKqypBuxBDRNNy3Pas6lRTND6JVNWt1OU-RvoVAPOWRoSug3JoCV9WLqZaiVOncrP8OnbuNOHp3JETw0PUZ0pW0F0wBfzBV5M-MOFxXKl_XkuWDMaHu5kQgXH9AriEZnppyZzSO7K5zpxn2KhQzZdrkQ-ce8MSK_tl2Icj6Id2fE",
-      tech: ["GenAI", "LLMs", "LangChain", "PyTorch", "OpenAI"],
+      quote: "The core of absolute control — distributed orchestration at scale.",
+      image: "/six-paths/deva.png",
+      tech: ["Go", "Distributed Systems", "Concurrency", "SSH Orchestration"],
     },
     {
       id: "asura",
       number: "02",
       name: "Asura Path",
       kanji: "修羅道",
-      quote: "Weaponized architecture and mechanical precision.",
-      image:
-        "https://lh3.googleusercontent.com/aida-public/AB6AXuBqSTbpJ8bJHqRoNFYMnOa1gNQ7xks7evMky1ZqhBXhsjlBTurLffRrYfefUG1LThQSmv3odhblrTJmumi7B70be3WcII5_-vLNdCduAH-l2N6rZ80K96k7kvn_fz3Z1rEXQB6Lkg7aBEn7YJqGR9gsGRl7oKmoPMJPaLl7EEB9vjXCGbkcrbbAZQUSl2ChqsxBa8d9wIWsfgczVE3LwEBM8G6_5lL33ZwwYeNzlQI9-CUc9YtVTk2g1elcsSIBvHeB4q0Ysd4Jrts",
-      tech: ["Backend Architecture", "FastAPI", "Python", "Docker"],
+      quote: "Weaponized backend architecture and mechanical precision.",
+      image: "/six-paths/asura.png",
+      tech: ["FastAPI", "Python", "Docker", "REST APIs"],
     },
     {
       id: "human",
@@ -98,28 +112,25 @@ export default function PortfolioComponent() {
       name: "Human Path",
       kanji: "人間道",
       quote: "Extraction of knowledge and fundamental logic processing.",
-      image:
-        "https://lh3.googleusercontent.com/aida-public/AB6AXuC9hNNBwypT3inqxhcpCN5opaTjVwFKKqNkEnC5OskuG0_Fl9WrvbLbe5yAe6F-w7_1vfN63TihCfDVCmkTgRSnmPuQNAg4A3wg8EhuQtxTUyrVGCF1shREoaQRUAY1QSfFQoai6vYKRpL4pGq2KJjnJKNFl51YtSPu6BCm83eWghANROHVinjFl3sw3A2iTw2E6TJ4c6-Cob3cAXSBoUGC7yXipl05kfheVZkKogdyizGiZS1op61PCkvwpTs9cTMacaL2R7Pb3W4",
-      tech: ["Core Logic", "TypeScript", "JavaScript", "C++", "Problem Solving"],
+      image: "/six-paths/human.png",
+      tech: ["TypeScript", "JavaScript", "C++", "LangChain", "Problem Solving"],
     },
     {
       id: "animal",
       number: "04",
       name: "Animal Path",
       kanji: "畜生道",
-      quote: "Summoning scale and orchestrating complex environments.",
-      image:
-        "https://lh3.googleusercontent.com/aida-public/AB6AXuBi3Yv8j13Epid0QKkCejaZFDtBtuxrFMrgyurMNMAtNMEC8W2evrfbSJ845b9vJ5m_OkzJrPQp7O50AxnTN0aKCNPUPdhMr4REf5MtqfD4KDiOQu-M7sxIJzCNy9IdSvfzLLHGgStxtbEyYk6Td4zkfA3Yi6xVn8BiQKiUyJJgCW5ttJm-tosTLdu5ueuqZ05AGGlxSA_AkUGTRbHVFL2AVbMfQBDcqrwescjlwQGcNP1yzMUJ_AbV3w4luwJ1pJyJqbX5TF0JH00",
-      tech: ["Infrastructure", "PostgreSQL", "Redis", "Cloud Services", "AWS"],
+      quote: "Summoning scale and orchestrating complex data environments.",
+      image: "/six-paths/animal.png",
+      tech: ["PostgreSQL", "ClickHouse", "Redis", "AWS"],
     },
     {
       id: "preta",
       number: "05",
       name: "Preta Path",
       kanji: "餓鬼道",
-      quote: "Total absorption of inefficiency and security hardening.",
-      image:
-        "https://lh3.googleusercontent.com/aida-public/AB6AXuDIO58a7pjIceKqoig1f5v9wTOuOsEiMAM2ojbh8jNBNt35fSln2mJchoy87BcHwSMcLU1jvaEHBytc4tUNkrZOSiYduJukA1aIzuA0P7HAe1581ZfoM6NcoIwU4TLJP7ahq-N_nHPs0wZPQ8G_ns5qINBd_KmcW-FPQ8il2-dNKhq5Ksl2s_NxTnXRkHvsBp01mDA_nOgqE4jBPO584WcTvhs44iVX422ycTBXUkKCGQsCoorgKVTKF42IPjt_X0hQVzjqOQ0Cgs8",
+      quote: "Total absorption of inefficiency and performance hardening.",
+      image: "/six-paths/preta.png",
       tech: ["Performance Optimization", "Security", "System Design"],
     },
     {
@@ -128,8 +139,7 @@ export default function PortfolioComponent() {
       name: "Naraka Path",
       kanji: "地獄道",
       quote: "Restoration of interface and final user experience manifestation.",
-      image:
-        "https://lh3.googleusercontent.com/aida-public/AB6AXuBOAr6cw49CFFyVoXBp55fOyQ-ZaQ1Ndk_6MBmDnIfNYr4nFPsZqleTNVsCEyLVpbsduGLknzU7NTWxZqj1G0VcLT0pYLXqJqBbWm6Io2yjZl-pi1uY5A1Bo_1mOZSOouA6Ghv-epFdov9JIGvcj0OAdEvozh1UVXSsAcSOm5MVBivTk18XmJFDgCArXm83Nn9XbMFnHIl8vhsbgOvcItFoj8CHFg-f0QIVltztdgfnwhpfcnG2y9ic91x6wQ0hT2nsbZo7PBv1BBI",
+      image: "/six-paths/naraka.png",
       tech: ["Frontend", "React.js", "Next.js", "Tailwind CSS"],
     },
   ];
@@ -186,7 +196,7 @@ export default function PortfolioComponent() {
               {/* Left Column: Bio & Action */}
               <div className="col-span-12 lg:col-span-7 flex flex-col justify-between">
                 <p className="font-body-lg text-lg md:text-xl text-[#444748] leading-relaxed mb-8 border-l-4 border-[#000000] pl-6">
-                  {profile.bio}. Engineering digital systems that bridge the gap between human intuition and machine learning.
+                  {profile.bio}.
                 </p>
 
                 <div className="flex flex-wrap items-center gap-6">
@@ -201,6 +211,20 @@ export default function PortfolioComponent() {
                       arrow_forward
                     </span>
                   </a>
+                  {profile.resumeUrl && (
+                    <a
+                      className="inline-flex items-center border border-[#000000] text-[#000000] px-8 md:px-10 py-5 group transition-all duration-300 hover:bg-[#000000] hover:text-[#ffffff]"
+                      href={profile.resumeUrl}
+                      download
+                    >
+                      <span className="font-label-sm text-sm uppercase tracking-widest font-bold">
+                        Download Résumé
+                      </span>
+                      <span className="material-symbols-outlined ml-4 transition-transform group-hover:translate-y-0.5">
+                        download
+                      </span>
+                    </a>
+                  )}
                 </div>
               </div>
 
@@ -227,8 +251,17 @@ export default function PortfolioComponent() {
 
                     <div className="bg-[#fbf9f5] p-3 border border-[#747878]/20 flex justify-between items-center">
                       <span className="text-xs text-[#747878] uppercase">CORE DIRECTIVE</span>
-                      <span className="text-xs text-[#b41d11] font-bold">GenAI / High Performance Backend</span>
+                      <span className="text-xs text-[#b41d11] font-bold">Backend, Distributed Systems &amp; Go</span>
                     </div>
+
+                    {achievements && achievements.length > 0 && (
+                      <div className="bg-[#fbf9f5] p-3 border border-[#747878]/20 flex justify-between items-center">
+                        <span className="text-xs text-[#747878] uppercase">ACHIEVEMENT</span>
+                        <span className="text-xs text-[#000000] font-bold text-right">
+                          {achievements[0].title}
+                        </span>
+                      </div>
+                    )}
                   </div>
                 </div>
               </div>
@@ -273,10 +306,12 @@ export default function PortfolioComponent() {
                     <div>
                       {/* Character Artwork Frame */}
                       <div className="relative aspect-[4/5] w-full overflow-hidden bg-[#000000] mb-4 border border-[#000000]/10">
-                        <img
+                        <Image
                           src={path.image}
-                          alt={path.name}
-                          className="w-full h-full object-cover grayscale-[25%] opacity-90 group-hover:grayscale-0 group-hover:opacity-100 group-hover:scale-110 transition-all duration-700 ease-out"
+                          alt={`${path.name} — ${path.quote}`}
+                          fill
+                          sizes="(max-width: 640px) 100vw, (max-width: 1280px) 33vw, 16vw"
+                          className="object-cover grayscale-[25%] opacity-90 group-hover:grayscale-0 group-hover:opacity-100 group-hover:scale-110 transition-all duration-700 ease-out"
                         />
                         {/* Hover Overlay Gradient */}
                         <div className="absolute inset-0 bg-gradient-to-t from-[#000000]/60 via-transparent to-transparent opacity-40 group-hover:opacity-10 transition-opacity" />
@@ -388,6 +423,44 @@ export default function PortfolioComponent() {
           </div>
         </section>
 
+        {/* Section 3.5: Open Source Contributions */}
+        {ossContributions && ossContributions.length > 0 && (
+          <section className="py-section-gap px-margin-edge max-w-container-max mx-auto border-t border-[#747878]/10" id="oss">
+            <div className="grid grid-cols-12 gap-gutter">
+              <div className="col-span-12 lg:col-span-4 mb-12 lg:mb-0">
+                <h2 className="font-headline-lg text-headline-lg text-[#000000] lg:sticky lg:top-24">
+                  Open Source <br /> Contributions
+                </h2>
+              </div>
+              <div className="col-span-12 lg:col-span-8 flex flex-col gap-16 md:gap-24">
+                {ossContributions.map((oss) => (
+                  <a
+                    key={oss.id}
+                    href={oss.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group relative block pl-8 md:pl-12 border-l border-[#747878]/20 pb-4"
+                  >
+                    <div className="absolute -left-[4.5px] top-0 w-2.5 h-2.5 bg-[#b41d11]" />
+                    <span className="font-label-sm text-label-sm text-[#b41d11] uppercase tracking-widest mb-3 block">
+                      {oss.role}
+                    </span>
+                    <h3 className="font-headline-md text-headline-md text-[#000000] mb-2 group-hover:text-[#b41d11] transition-colors">
+                      {oss.org}
+                      <span className="material-symbols-outlined align-middle ml-2 text-xl text-[#747878] group-hover:text-[#b41d11] group-hover:translate-x-1 group-hover:-translate-y-1 transition-all">
+                        north_east
+                      </span>
+                    </h3>
+                    <p className="font-body-lg text-body-lg text-[#444748] max-w-2xl">
+                      {oss.description}
+                    </p>
+                  </a>
+                ))}
+              </div>
+            </div>
+          </section>
+        )}
+
         {/* Section 4: Projects (Selected Artifacts - Clean Widescreen Browser Mockups) */}
         <section className="py-section-gap bg-[#f5f3ef] px-margin-edge border-t border-[#747878]/20" id="projects">
           <div className="max-w-container-max mx-auto">
@@ -407,10 +480,15 @@ export default function PortfolioComponent() {
 
             {/* Widescreen Browser Mockup Grid */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-16 items-start">
-              {projects.map((proj, idx) => (
+              {projects.map((proj, idx) => {
+                const primaryLink = proj.link || proj.github || "#";
+                const barLabel = proj.link
+                  ? `${proj.name.toLowerCase()}.app`
+                  : "github.com";
+                return (
                 <a
                   key={proj.name}
-                  href={proj.link}
+                  href={primaryLink}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex flex-col group cursor-pointer bg-[#fbf9f5] border border-[#000000] p-4 md:p-6 transition-all duration-300 hover:shadow-2xl hover:-translate-y-1"
@@ -422,7 +500,7 @@ export default function PortfolioComponent() {
                       <span className="w-2.5 h-2.5 rounded-full bg-[#747878]/30" />
                       <span className="w-2.5 h-2.5 rounded-full bg-[#747878]/30" />
                       <span className="font-label-sm text-[11px] text-[#747878] ml-2">
-                        {proj.name.toLowerCase()}.app
+                        {barLabel}
                       </span>
                     </div>
                     <span className="font-label-sm text-xs text-[#000000] font-bold">
@@ -433,14 +511,16 @@ export default function PortfolioComponent() {
                   {/* Widescreen Preview Image Frame (16:10 Aspect Ratio) */}
                   <div className="relative w-full aspect-[16/10] overflow-hidden border border-[#747878]/30 bg-[#0f0f0f] mb-6">
                     {proj.image ? (
-                      <img
+                      <Image
                         src={proj.image}
-                        alt={proj.name}
-                        className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700 block"
+                        alt={`${proj.name} project screenshot`}
+                        fill
+                        sizes="(max-width: 768px) 100vw, 50vw"
+                        className="object-cover object-top group-hover:scale-105 transition-transform duration-700"
                       />
                     ) : (
                       <div className="w-full h-full flex items-center justify-center text-[#747878] font-label-sm">
-                        [NO_PREVIEW_AVAILABLE]
+                        [NO_PREVIEW_AVAILABLE — GITHUB ONLY]
                       </div>
                     )}
                   </div>
@@ -469,7 +549,8 @@ export default function PortfolioComponent() {
                     ))}
                   </div>
                 </a>
-              ))}
+                );
+              })}
             </div>
           </div>
         </section>

@@ -60,6 +60,16 @@ export default function Navbar() {
           >
             Contact
           </a>
+          {profile.resumeUrl && (
+            <a
+              className="text-[#444748] hover:text-[#000000] transition-colors font-body-md text-body-md"
+              href={profile.resumeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Résumé
+            </a>
+          )}
           <a
             href={`mailto:${profile.contactEmail}`}
             className="bg-[#000000] text-[#ffffff] px-6 py-2 scale-95 active:scale-90 hover:bg-[#b41d11] transition-all font-label-sm text-label-sm uppercase tracking-widest inline-block"
@@ -110,6 +120,16 @@ export default function Navbar() {
           >
             Contact
           </a>
+          {profile.resumeUrl && (
+            <a
+              className="text-[#1b1c1a] hover:text-[#b41d11] font-bold text-lg font-body-md"
+              href={profile.resumeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Résumé
+            </a>
+          )}
           <a
             href={`mailto:${profile.contactEmail}`}
             className="bg-[#000000] text-[#ffffff] text-center py-3 font-label-sm text-label-sm uppercase tracking-widest hover:bg-[#b41d11] transition-colors mt-2"

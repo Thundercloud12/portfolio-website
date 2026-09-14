@@ -88,7 +88,7 @@ body {
 }
 
 .bg-faint-texture {
-  background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDeoGEGI_K2jsQRICqNvzViIm2suCBRUNq9D_yNlHIVc5nzlJkRhMUJSttXDkP9czJuLWlr_4_y84xgWh4B-xhJM1auC1UFOTZ7rRai62Qc3OSaJn2r3IoLJB58rN-E0_HZKlOsAyy5u7ZCewj4ZMrzQr4Jopb2lwzAZuGRDTn5vvUL5zc33uOw0zhLzv2FUrodgRyWS7wTfpa7aZc2WnArW3Ya3n9Kve67E3UJ4QeGuoC5ROp8qjWe52DC7eP7kcu4Lg-1WxPLUK8');
+  background-image: url('/texture-bg.jpg');
   background-attachment: fixed;
   background-size: cover;
   background-position: center;

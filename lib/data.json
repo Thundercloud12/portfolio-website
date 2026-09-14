@@ -1,49 +1,51 @@
-
-
 {
   "profile": {
     "name": "Keerthan Poojary",
-    "title": "Software Intern",
-    "specialty": "GenAI,ML and high performance backend",
-    "location": "India, India",
+    "title": "Backend & Distributed Systems Engineer",
+    "specialty": "Go, distributed systems & cloud-scale backend engineering — with hands-on GenAI/ML tooling",
+    "location": "Mumbai, India",
     "status": "Available for projects",
-    "bio": "Building AI Agents, learning deep learning and passionate about building backend services",
+    "bio": "Building fault-tolerant backend systems and distributed infrastructure — from cutting OLAP query latency 80% on a 140M-row migration to Go-based multi-node orchestration engines",
     "photo": "/keerthan.jpg",
     "timezone": "IST",
-    "initials": "AR",
+    "initials": "KP",
     "brandName": "keerthan.tech",
     "contactEmail": "poojarykeerthan163@gmail.com",
-    "contactCta": "Let's build something together"
+    "contactCta": "Let's build something together",
+    "resumeUrl": "/Keerthan_Poojary_Resume.pdf"
   },
   "stack": [
-    { "name": "TypeScript", "cat": "Lang",     "simpleIcon": "siTypescript" },
-    { "name": "Python",     "cat": "Lang",     "simpleIcon": "siPython" },
-    { "name": "React.js",   "cat": "Frontend", "simpleIcon": "siReact" },
-    { "name": "Next.js",    "cat": "Frontend", "simpleIcon": "siNextdotjs" },
-    { "name": "FastAPI",    "cat": "Backend",  "simpleIcon": "siFastapi" },
-    { "name": "PostgreSQL", "cat": "DB",       "simpleIcon": "siPostgresql" },
-    { "name": "Docker",     "cat": "DevOps",   "simpleIcon": "siDocker" },
-    { "name": "PyTorch",    "cat": "AI",       "simpleIcon": "siPytorch" },
-    { "name": "LangChain",  "cat": "AI",       "simpleIcon": "siLangchain" }
+    { "name": "Go",          "cat": "Lang",     "simpleIcon": "siGo" },
+    { "name": "TypeScript",  "cat": "Lang",     "simpleIcon": "siTypescript" },
+    { "name": "Python",      "cat": "Lang",     "simpleIcon": "siPython" },
+    { "name": "PostgreSQL",  "cat": "DB",       "simpleIcon": "siPostgresql" },
+    { "name": "ClickHouse",  "cat": "DB",       "simpleIcon": "siClickhouse" },
+    { "name": "FastAPI",     "cat": "Backend",  "simpleIcon": "siFastapi" },
+    { "name": "Docker",      "cat": "DevOps",   "simpleIcon": "siDocker" },
+    { "name": "AWS",         "cat": "Cloud",    "simpleIcon": "siAmazonwebservices" },
+    { "name": "Next.js",     "cat": "Frontend", "simpleIcon": "siNextdotjs" },
+    { "name": "LangChain",   "cat": "AI",       "simpleIcon": "siLangchain" }
   ],
   "experience": [
     {
       "id": "TC-0",
       "company": "Jarnox",
       "logo": "/jarnox_logo.jpeg",
-      "role": "Software Intern",
-      "period": "August-2025 — Present",
-      "description": "Software Engineer focused on building high-performance backend systems, data-driven trading tools, and automation pipelines in FinTech.",
+      "role": "Backend Intern",
+      "period": "August 2025 — Present",
+      "description": "Backend engineer building scalable APIs and data infrastructure for a FinTech trading platform, with a focus on high-throughput data migration and low-latency execution systems.",
       "highlights": [
-  "Built scalable FastAPI-based REST APIs and automated data pipelines for high-throughput financial applications",
-  "Developed a rule-based algorithmic trading system using Python and C++ with options chain analysis for actionable insights",
-  "Designed an interactive trading dashboard and web scraping pipelines to visualize market data and improve efficiency"
-],
+        "Migrated 140M+ rows from PostgreSQL to ClickHouse, redesigning the data architecture to cut OLAP query latency by 80% and enable sub-second analytics",
+        "Built and deployed scalable backend APIs using FastAPI for high-throughput financial applications",
+        "Managed self-hosted developer infrastructure with automated backups and fault-tolerant data ingestion pipelines, removing manual intervention from routine recovery workflows",
+        "Designed a low-latency trading execution engine combining Python for strategy logic and C++ for performance-critical execution paths"
+      ],
       "techStack": [
         { "name": "Python",     "simpleIcon": "siPython" },
         { "name": "FastAPI",    "simpleIcon": "siFastapi" },
-        { "name": "React.js",   "simpleIcon": "siReact" },
-        { "name": "PostgreSQL", "simpleIcon": "siPostgresql" }
+        { "name": "PostgreSQL", "simpleIcon": "siPostgresql" },
+        { "name": "ClickHouse", "simpleIcon": "siClickhouse" },
+        { "name": "C++",        "simpleIcon": "siCplusplus" }
       ]
     },
     {
@@ -51,56 +53,91 @@
       "company": "TSEC Developers Club",
       "logo": "/devs_club_tsec_logo.jpeg",
       "role": "Web Developer",
-      "period": "Jul-2025-Present",
-      "description": "Frontend Developer contributing to improving performance, stability, and user experience of a production-grade developer community website.",
+      "period": "June 2025 — Present",
+      "description": "Maintaining and building the club's production web infrastructure, from platform performance to a standalone site for the club's annual membership drive.",
       "highlights": [
-        "Resolved frontend issues and optimized performance to improve stability, load times, and overall user experience",
-        "Refactored components and enhanced code quality for better maintainability of the Next.js application"],
+        "Maintain and optimize the club's Next.js platform, improving server-side rendering performance and overall responsiveness",
+        "Built a Vue.js-based website for the club's annual membership drive, handling frontend UX and registration workflow for 100+ members",
+        "Contribute to web infrastructure supporting the club's events, activities, and member engagement"
+      ],
       "techStack": [
-        { "name": "TypeScript", "simpleIcon": "siTypescript" },
-        { "name": "PostgreSQL", "simpleIcon": "siPostgresql" },
-        { "name": "Docker",     "simpleIcon": "siDocker" }
+        { "name": "Next.js",    "simpleIcon": "siNextdotjs" },
+        { "name": "Vue.js",     "simpleIcon": "siVuedotjs" },
+        { "name": "TypeScript", "simpleIcon": "siTypescript" }
       ]
     }
   ],
   "projects": [
     {
+      "name": "Gruntdeck",
+      "desc": "Clean-room reimplementation of Rundeck in Go — concurrent SSH-based job orchestration across multiple nodes, with structured recursive job pipelines, real-time logging, and secure OpenSSH known-host verification.",
+      "image": null,
+      "tags": [
+        { "name": "Go", "simpleIcon": "siGo" },
+        { "name": "SSH", "simpleIcon": null },
+        { "name": "Distributed Systems", "simpleIcon": null },
+        { "name": "Concurrency", "simpleIcon": null }
+      ],
+      "github": "https://github.com/Thundercloud12/gruntdeck",
+      "link": null
+    },
+    {
+      "name": "Devs-Network",
+      "desc": "Real-time developer collaboration platform built with Next.js and WebSockets for bidirectional, low-latency coding rooms, with robust authentication and session management for concurrent multi-user rooms.",
+      "image": "/project-2.png",
+      "tags": [
+        { "name": "Next.js", "simpleIcon": "siNextdotjs" },
+        { "name": "WebSockets", "simpleIcon": null },
+        { "name": "NextAuth.js", "simpleIcon": null },
+        { "name": "Redis", "simpleIcon": "siRedis" },
+        { "name": "Monaco Editor", "simpleIcon": null },
+        { "name": "Tailwind CSS", "simpleIcon": "siTailwindcss" }
+      ],
+      "github": "https://github.com/Thundercloud12/devs-network",
+      "link": "https://devs-network.vercel.app/"
+    },
+    {
       "name": "RELIX",
-      "desc": "LLM-powered analytics engine that converts natural language queries into SQL with autonomous reasoning, multi-turn context, and intelligent data insights.",
+      "desc": "FastAPI + DuckDB backend translating natural-language queries into optimized SQL via LangChain/LangGraph orchestration, leveraging an embedded analytical database for sub-second query execution over local datasets.",
       "image": "/proj-1.png",
       "tags": [
         { "name": "FastAPI", "simpleIcon": "siFastapi" },
         { "name": "LangGraph", "simpleIcon": null },
         { "name": "DuckDB", "simpleIcon": "siDuckdb" },
-        { "name": "Gemini", "simpleIcon": "siGoogle" },
         { "name": "Next.js", "simpleIcon": "siNextdotjs" },
-        { "name": "TypeScript", "simpleIcon": "siTypescript" },
         { "name": "PostgreSQL", "simpleIcon": "siPostgresql" },
         { "name": "Supabase", "simpleIcon": "siSupabase" }
       ],
+      "github": "https://github.com/Thundercloud12/relix",
       "link": "https://relix.keerthanpoojary.tech/"
+    }
+  ],
+  "ossContributions": [
+    {
+      "id": "OSS-0",
+      "org": "DefinitelyTyped",
+      "role": "Contributor",
+      "description": "Authored and merged 5+ pull requests improving TypeScript type definitions in DefinitelyTyped, the canonical source for the @types npm scope powering type safety across thousands of JavaScript/TypeScript projects worldwide.",
+      "link": "https://github.com/DefinitelyTyped/DefinitelyTyped/commits?author=Thundercloud12"
     },
     {
-    "name": "Devs-Network",
-    "desc": "Real-time developer collaboration platform featuring live coding rooms, AI-driven moderation, and scalable social interactions.",
-    "image": "/project-2.png",
-    "tags": [
-        { "name": "Next.js", "simpleIcon": "siNextdotjs" },
-        { "name": "NextAuth.js", "simpleIcon": null },
-        { "name": "ImageKit", "simpleIcon": null },
-        { "name": "Gemini AI", "simpleIcon": "siGoogle" },
-        { "name": "Monaco Editor", "simpleIcon": null },
-        { "name": "Redis", "simpleIcon": "siRedis" },
-        { "name": "Tailwind CSS", "simpleIcon": "siTailwindcss" },
-        { "name": "DaisyUI", "simpleIcon": null },
-        { "name": "Aceternity UI", "simpleIcon": null }
-    ],
-    "link": "https://devs-network.vercel.app/"
+      "id": "OSS-1",
+      "org": "Arc (Basekick-Labs)",
+      "role": "SQL-native Time-Series Database — PR #670",
+      "description": "Fixed Azure storage error handling in Go by replacing a hand-rolled error-unwrapping loop with the standard errors.As, correctly surfacing azcore.ResponseError from joined multi-errors. Added table-driven unit tests covering wrapped, joined, and string-fallback error cases; merged into main.",
+      "link": "https://github.com/basekick-labs/arc/pull/670"
+    }
+  ],
+  "achievements": [
+    {
+      "id": "ACH-0",
+      "title": "1st Place, IdeaForge Hackathon",
+      "org": "Thadomal Shahani Engineering College (TSEC)"
     }
   ],
   "socials": [
     { "label": "GitHub",   "simpleIcon": "siGithub",   "href": "https://github.com/Thundercloud12" },
-    { "label": "Twitter",  "simpleIcon": "siLeetcode",  "href": "https://leetcode.com/u/Thunde/" },
+    { "label": "LeetCode", "simpleIcon": "siLeetcode", "href": "https://leetcode.com/u/Thunde/" },
     { "label": "LinkedIn", "simpleIcon": "siLinkedin", "href": "https://www.linkedin.com/in/keerthan-poojary-a33639255/" }
   ]
 }
