@@ -32,7 +32,7 @@
       "company": "Jarnox",
       "logo": "/jarnox_logo.jpeg",
       "role": "Backend Intern",
-      "period": "August 2025 — Present",
+      "period": "August 2025 — July 2026",
       "description": "Backend engineer building scalable APIs and data infrastructure for a FinTech trading platform, with a focus on high-throughput data migration and low-latency execution systems.",
       "highlights": [
         "Migrated 140M+ rows from PostgreSQL to ClickHouse, redesigning the data architecture to cut OLAP query latency by 80% and enable sub-second analytics",
@@ -52,11 +52,11 @@
       "id": "FE-1",
       "company": "TSEC Developers Club",
       "logo": "/devs_club_tsec_logo.jpeg",
-      "role": "Web Developer",
+      "role": "Web Team Lead",
       "period": "June 2025 — Present",
-      "description": "Maintaining and building the club's production web infrastructure, from platform performance to a standalone site for the club's annual membership drive.",
+      "description": "Leading the web team and maintaining the club's production web infrastructure, from platform performance to a standalone site for the club's annual membership drive.",
       "highlights": [
-        "Maintain and optimize the club's Next.js platform, improving server-side rendering performance and overall responsiveness",
+        "Lead the web team to maintain and optimize the club's Next.js platform, improving server-side rendering performance and overall responsiveness",
         "Built a Vue.js-based website for the club's annual membership drive, handling frontend UX and registration workflow for 100+ members",
         "Contribute to web infrastructure supporting the club's events, activities, and member engagement"
       ],
@@ -126,6 +126,20 @@
       "role": "SQL-native Time-Series Database — PR #670",
       "description": "Fixed Azure storage error handling in Go by replacing a hand-rolled error-unwrapping loop with the standard errors.As, correctly surfacing azcore.ResponseError from joined multi-errors. Added table-driven unit tests covering wrapped, joined, and string-fallback error cases; merged into main.",
       "link": "https://github.com/basekick-labs/arc/pull/670"
+    },
+    {
+      "id": "OSS-2",
+      "org": "Apache DevLake",
+      "role": "Grafana IRM Plugin & Engineering Analytics",
+      "description": "Contributed and merged the full-stack Grafana IRM (Incident Response & Management) plugin into Apache DevLake — implementing backend Go data collectors, domain-layer mappings for DORA MTTR metrics, database schema migrations, and Config UI integration. Also authored data ingestion fixes including low-water-mark workflow lookback and PostgreSQL parity for Multi-AI analytics; 7 commits merged into main.",
+      "link": "https://github.com/apache/devlake/commits/main/?author=Thundercloud12"
+    },
+    {
+      "id": "OSS-3",
+      "org": "Apache Camel K",
+      "role": "Kubernetes Integration Platform (Go)",
+      "description": "Contributed Go features and traits to Apache Camel K, the Kubernetes-native cloud integration platform. Implemented automated cert-manager TLS discovery in the Ingress trait to resolve ClusterIssuers/Issuers and auto-annotate Ingress objects for automated certificate management, added flags to bypass opinionated Quarkus observability dependencies, and authored controller-runtime unit test suites; 10 commits merged into main.",
+      "link": "https://github.com/apache/camel-k/commits/main/?author=Thundercloud12"
     }
   ],
   "achievements": [

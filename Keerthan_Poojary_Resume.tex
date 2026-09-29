@@ -1,0 +1,143 @@
+\documentclass[10pt,letterpaper]{article}
+
+\usepackage[left=0.45in,right=0.45in,top=0.18in,bottom=0.08in]{geometry}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage[T1]{fontenc}
+
+\definecolor{linkblue}{HTML}{0645AD}
+
+\hypersetup{
+    colorlinks=true,
+    urlcolor=linkblue,
+    linkcolor=linkblue
+}
+
+\pagestyle{empty}
+
+% Section formatting
+\titleformat{\section}{\normalsize\bfseries}{}{0em}{}[\vspace{2pt}\hrule\vspace{0.2em}]
+\titlespacing*{\section}{0pt}{0.35em}{0.1em}
+
+% Tighter lists
+\setlist[itemize]{leftmargin=1.05em, topsep=0pt, itemsep=0pt, parsep=0pt}
+
+\setlength{\parindent}{0pt}
+
+\newcommand{\entry}[4]{%
+    \noindent\textbf{#1} \hfill #2\\
+    \textit{#3} \hfill \textit{#4}\\[0pt]
+}
+
+\newcommand{\entrynolink}[3]{%
+    \noindent\textbf{#1} \hfill #2\\
+    \textit{#3}\\[0pt]
+}
+
+\begin{document}
+
+% ---------- Header ----------
+\begin{center}
+    {\Large \textbf{Keerthan Umesh Poojary}}\\[0pt]
+    {\normalsize Backend \& Distributed Systems Engineer}\\[1pt]
+    \small
+    \href{https://github.com/Thundercloud12}{GitHub: github.com/Thundercloud12} \;|\;
+    \href{https://linkedin.com/in/keerthan-poojary}{LinkedIn: keerthan-poojary} \;|\;
+    LeetCode \;|\;
+    Portfolio \\
+    \href{mailto:poojarykeerthan163@gmail.com}{poojarykeerthan163@gmail.com} \;|\; +91-8850725452
+\end{center}
+
+% ---------- Work Experience ----------
+\section*{Work Experience}
+
+\entrynolink{Backend Intern --- Jarnox (Remote)}{Aug 2025 -- Jul 2026}{}
+\vspace{-1.35em}
+\begin{itemize}
+    \item Built and deployed scalable backend APIs using FastAPI.
+    \item Migrated 140M+ rows from PostgreSQL to ClickHouse, redesigning the data architecture to cut OLAP query latency by 80\% and enable sub-second analytics.
+    \item Managed self-hosted developer infrastructure with automated backups and fault-tolerant data ingestion pipelines, removing manual intervention from routine recovery workflows.
+    \item Designed a low-latency trading execution engine combining Python for strategy logic and C++ for performance-critical execution paths.
+\end{itemize}
+
+\entrynolink{Web Team Lead --- Developers Club, TSEC}{Jun 2025 -- Present}{}
+\vspace{-1.35em}
+\begin{itemize}
+    \item Lead the team maintaining and optimizing the club's Next.js platform, improving SSR performance and responsiveness.
+    \item Built a Vue.js-based website for the club's annual membership drive, handling frontend UX and registration for 100+ members.
+    \item Contribute to web infrastructure supporting the club's events, activities, and member engagement.
+\end{itemize}
+
+% ---------- Projects ----------
+\section*{Projects}
+
+\entry{Gruntdeck --- Distributed Remote Execution Engine}{}{}{\href{https://github.com/Thundercloud12/gruntdeck}{GitHub}}
+\vspace{-1.35em}
+\begin{itemize}
+    \item Clean-room reimplementation of Rundeck in Go with concurrent SSH-based job orchestration across multiple nodes.
+    \item Designed structured, recursive job pipelines with real-time logging and secure OpenSSH known-host verification.
+    \item Implemented parallel multi-node execution with keepalive management for reliable long-running jobs.
+\end{itemize}
+
+\entry{Devs-Network}{}{}{\href{https://github.com/Thundercloud12/devs-network}{GitHub} \;|\; \href{https://devs-network.vercel.app/}{Live}}
+\vspace{-1.35em}
+\begin{itemize}
+    \item Real-time developer collaboration platform built with Next.js and WebSockets for bidirectional, low-latency coding rooms.
+    \item Implemented robust authentication and session management for concurrent multi-user rooms.
+\end{itemize}
+
+\entry{Relix --- Your Data Partner}{}{}{\href{https://github.com/Thundercloud12/nl_to_sql}{GitHub} \;|\; \href{https://relix.keerthanpoojary.tech/}{Live}}
+\vspace{-1.35em}
+\begin{itemize}
+    \item FastAPI + DuckDB backend translating natural-language queries into optimized SQL via LangChain/LangGraph orchestration.
+    \item Leveraged embedded analytical database (DuckDB) for sub-second query execution over local datasets.
+\end{itemize}
+
+% ---------- Open Source Contributions ----------
+\section*{Open Source Contributions}
+
+\entry{DefinitelyTyped}{}{}{\href{https://github.com/DefinitelyTyped/DefinitelyTyped/commits/master/?author=Thundercloud12}{GitHub}}
+\vspace{-1.35em}
+\begin{itemize}
+    \item Authored and merged 5+ pull requests improving TypeScript type definitions in DefinitelyTyped, the canonical source for the \texttt{@types} npm scope powering type safety across thousands of JavaScript/TypeScript projects worldwide.
+\end{itemize}
+
+\entry{Arc (Basekick-Labs) --- SQL-native Time-Series Database}{}{}{\href{https://github.com/Basekick-Labs/arc/commits/main/?author=Thundercloud12}{GitHub}}
+\vspace{-1.35em}
+\begin{itemize}
+    \item Contributed Go fixes and features across storage, clustering, and security: Azure error-handling correctness, cluster manifest file deletion APIs, MQTT subscriber race conditions, and RBAC case-sensitivity in query authorization, each backed by targeted unit tests.
+\end{itemize}
+
+\entry{Apache DevLake}{}{}{\href{https://github.com/apache/devlake/commits/main/?author=Thundercloud12}{GitHub}}
+\vspace{-1.35em}
+\begin{itemize}
+    \item Contributed and merged the full-stack Grafana IRM plugin (backend Go collectors, schema migrations, and Config UI) to this Apache dev data platform, alongside data collection resilience fixes across GitHub and Jira.
+\end{itemize}
+
+% ---------- Achievements ----------
+\section*{Achievements}
+\begin{itemize}
+    \item 1st Place, IdeaForge Hackathon --- Thadomal Shahani Engineering College (TSEC).
+\end{itemize}
+
+% ---------- Education ----------
+\section*{Education}
+\noindent\textbf{Thadomal Shahani Engineering College, Mumbai} \hfill 2024 -- 2028\\
+B.E. Artificial Intelligence and Data Science \hfill \textbf{CGPA: 9.135}\\
+\textit{Coursework: Data Structures, Algorithms, Databases, Operating Systems, Machine Learning}
+
+% ---------- Skills ----------
+\vspace{-0.35em}
+\section*{Skills}
+\begin{itemize}
+    \item \textbf{Languages:} Go (Golang), Python, C/C++, SQL, JavaScript, TypeScript
+    \item \textbf{Backend \& Systems:} RESTful APIs, WebSockets, Microservices Architecture, Distributed Systems, Node.js, FastAPI
+    \item \textbf{Databases:} PostgreSQL, ClickHouse, DuckDB, Relational \& Columnar Data Modeling
+    \item \textbf{Data Engineering:} ETL Pipelines, Large-Scale Data Migration, OLAP Analytics Optimization
+    \item \textbf{AI/ML \& Orchestration:} LangChain, LangGraph, RAG Pipelines, Prompt Engineering
+    \item \textbf{Frontend:} Next.js, Vue.js, React \quad \textbar \quad \textbf{Infra:} Docker, Linux, Git, CI/CD, Backups \quad \textbar \quad \textbf{Cloud:} AWS EC2/S3/CloudFront
+\end{itemize}
+
+\end{document}
