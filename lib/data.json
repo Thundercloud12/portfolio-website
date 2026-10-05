@@ -115,31 +115,38 @@
   "ossContributions": [
     {
       "id": "OSS-0",
-      "org": "DefinitelyTyped",
-      "role": "Contributor",
-      "description": "Authored and merged 5+ pull requests improving TypeScript type definitions in DefinitelyTyped, the canonical source for the @types npm scope powering type safety across thousands of JavaScript/TypeScript projects worldwide.",
-      "link": "https://github.com/DefinitelyTyped/DefinitelyTyped/commits?author=Thundercloud12"
+      "org": "Buildah (Containers / Podman)",
+      "role": "OCI Container Tooling (Go)",
+      "description": "Fixed a bug in buildah manifest push where failed registry pushes created empty digest files and incorrectly exited 0. Corrected error propagation in Go to ensure clean failure aborts without leaving corrupted digest files, backed by comprehensive Bats integration tests; merged into main.",
+      "link": "https://github.com/podman-container-tools/buildah/commits/main/?author=Thundercloud12"
     },
     {
       "id": "OSS-1",
-      "org": "Arc (Basekick-Labs)",
-      "role": "SQL-native Time-Series Database — PR #670",
-      "description": "Fixed Azure storage error handling in Go by replacing a hand-rolled error-unwrapping loop with the standard errors.As, correctly surfacing azcore.ResponseError from joined multi-errors. Added table-driven unit tests covering wrapped, joined, and string-fallback error cases; merged into main.",
-      "link": "https://github.com/basekick-labs/arc/pull/670"
-    },
-    {
-      "id": "OSS-2",
       "org": "Apache DevLake",
       "role": "Grafana IRM Plugin & Engineering Analytics",
       "description": "Contributed and merged the full-stack Grafana IRM (Incident Response & Management) plugin into Apache DevLake — implementing backend Go data collectors, domain-layer mappings for DORA MTTR metrics, database schema migrations, and Config UI integration. Also authored data ingestion fixes including low-water-mark workflow lookback and PostgreSQL parity for Multi-AI analytics; 7 commits merged into main.",
       "link": "https://github.com/apache/devlake/commits/main/?author=Thundercloud12"
     },
     {
-      "id": "OSS-3",
+      "id": "OSS-2",
       "org": "Apache Camel K",
       "role": "Kubernetes Integration Platform (Go)",
       "description": "Contributed Go features and traits to Apache Camel K, the Kubernetes-native cloud integration platform. Implemented automated cert-manager TLS discovery in the Ingress trait to resolve ClusterIssuers/Issuers and auto-annotate Ingress objects for automated certificate management, added flags to bypass opinionated Quarkus observability dependencies, and authored controller-runtime unit test suites; 10 commits merged into main.",
       "link": "https://github.com/apache/camel-k/commits/main/?author=Thundercloud12"
+    },
+    {
+      "id": "OSS-3",
+      "org": "Arc (Basekick-Labs)",
+      "role": "SQL-native Time-Series Database — PR #670",
+      "description": "Fixed Azure storage error handling in Go by replacing a hand-rolled error-unwrapping loop with the standard errors.As, correctly surfacing azcore.ResponseError from joined multi-errors. Added table-driven unit tests covering wrapped, joined, and string-fallback error cases; merged into main.",
+      "link": "https://github.com/basekick-labs/arc/pull/670"
+    },
+    {
+      "id": "OSS-4",
+      "org": "DefinitelyTyped",
+      "role": "Contributor",
+      "description": "Authored and merged 5+ pull requests improving TypeScript type definitions in DefinitelyTyped, the canonical source for the @types npm scope powering type safety across thousands of JavaScript/TypeScript projects worldwide.",
+      "link": "https://github.com/DefinitelyTyped/DefinitelyTyped/commits?author=Thundercloud12"
     }
   ],
   "achievements": [
