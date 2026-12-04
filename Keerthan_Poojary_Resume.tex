@@ -105,34 +105,34 @@
 \vspace{-0.2em}
 \section*{Open Source Contributions}
 
+\ossentry{vLLM AIBrix \& llm-d (LLM Inference Infrastructure)}{\href{https://github.com/vllm-project/aibrix/commits/main/?author=Thundercloud12}{GitHub}}
+\vspace{-1.35em}
+\begin{itemize}
+    \item Modularized Go ext-proc gateway tests in vLLM AIBrix (PR \#3609) and clarified tokenizer/render-service delegation in \texttt{llm-d-inference-sim} (PR \#964).
+\end{itemize}
+
 \ossentry{Buildah (Containers / Podman)}{\href{https://github.com/podman-container-tools/buildah/commits/main/?author=Thundercloud12}{GitHub}}
 \vspace{-1.35em}
 \begin{itemize}
-    \item Fixed bug in \texttt{buildah manifest push} ensuring push errors cleanly abort without creating empty digest files or returning exit 0; added Bats integration tests.
+    \item Merged 2 Go fixes: \texttt{manifest push} digestfile/exit-0 error handling with Bats tests (PR \#7137) and \texttt{imagebuildah} stage failure handling (PR \#7141).
 \end{itemize}
 
 \ossentry{Apache DevLake}{\href{https://github.com/apache/devlake/commits/main/?author=Thundercloud12}{GitHub}}
 \vspace{-1.35em}
 \begin{itemize}
-    \item Contributed and merged full-stack Grafana IRM plugin (backend Go collectors, schema migrations, Config UI) and data collection resilience fixes across GitHub and Jira.
+    \item Merged 8+ PRs including the full-stack Grafana IRM plugin (Go collectors, DB migrations, Config UI, docs) and Claude Code Multi-AI dashboard.
 \end{itemize}
 
 \ossentry{Apache Camel K}{\href{https://github.com/apache/camel-k/commits/main/?author=Thundercloud12}{GitHub}}
 \vspace{-1.35em}
 \begin{itemize}
-    \item Implemented automated cert-manager TLS discovery in Ingress trait and added runtime flags to bypass opinionated observability dependencies.
+    \item Merged 5 Go PRs: cert-manager TLS auto-discovery in Ingress trait, ArkMQ queue Pipe binding, default IntegrationProfile, and namespace defaults.
 \end{itemize}
 
 \ossentry{Arc (Basekick-Labs) --- SQL-native Time-Series Database}{\href{https://github.com/Basekick-Labs/arc/commits/main/?author=Thundercloud12}{GitHub}}
 \vspace{-1.35em}
 \begin{itemize}
-    \item Contributed Go fixes across storage, clustering, and security: Azure error-handling correctness, MQTT subscriber race fixes, and RBAC query authorization.
-\end{itemize}
-
-\ossentry{DefinitelyTyped}{\href{https://github.com/DefinitelyTyped/DefinitelyTyped/commits/master/?author=Thundercloud12}{GitHub}}
-\vspace{-1.35em}
-\begin{itemize}
-    \item Authored and merged 5+ pull requests improving TypeScript type definitions in DefinitelyTyped for the canonical \texttt{@types} npm scope.
+    \item Contributed Go fixes across storage, clustering, and security: Azure error-handling correctness, MQTT subscriber race fixes, and RBAC authorization.
 \end{itemize}
 
 % ---------- Achievements ----------
@@ -156,7 +156,8 @@ B.E. Artificial Intelligence and Data Science \hfill \textbf{CGPA: 9.135}\\
     \item \textbf{Languages:} Go (Golang), Python, C/C++, SQL, JavaScript, TypeScript
     \item \textbf{Backend \& Systems:} RESTful APIs, WebSockets, Microservices Architecture, Distributed Systems, Node.js, FastAPI
     \item \textbf{Databases \& Data:} PostgreSQL, ClickHouse, DuckDB, ETL Pipelines, Large-Scale Migration, OLAP Analytics
-    \item \textbf{AI/ML, Cloud \& Tools:} LangChain, LangGraph, RAG Pipelines, Docker, Linux, Git, CI/CD, AWS EC2/S3/CloudFront
+    \item \textbf{LLM Inference \& AI:} vLLM, AIBrix, llm-d, KV-Cache Prefix Routing, LangChain, LangGraph, RAG Pipelines
+    \item \textbf{Infra, Cloud \& Tools:} Kubernetes, Docker, Buildah (OCI), Linux, Git, CI/CD, AWS EC2/S3/CloudFront
 \end{itemize}
 
 \end{document}

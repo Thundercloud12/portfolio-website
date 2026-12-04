@@ -95,7 +95,7 @@ export default function PortfolioComponent() {
       kanji: "天道",
       quote: "The core of absolute control — distributed orchestration at scale.",
       image: "/six-paths/deva.png",
-      tech: ["Go", "Distributed Systems", "Concurrency", "SSH Orchestration"],
+      tech: ["Go", "Distributed Systems", "Kubernetes", "LLM Inference", "Concurrency"],
     },
     {
       id: "asura",
@@ -113,7 +113,7 @@ export default function PortfolioComponent() {
       kanji: "人間道",
       quote: "Extraction of knowledge and fundamental logic processing.",
       image: "/six-paths/human.png",
-      tech: ["TypeScript", "JavaScript", "C++", "LangChain", "Problem Solving"],
+      tech: ["vLLM / AIBrix", "llm-d", "LangChain", "LangGraph", "TypeScript"],
     },
     {
       id: "animal",
@@ -131,7 +131,7 @@ export default function PortfolioComponent() {
       kanji: "餓鬼道",
       quote: "Total absorption of inefficiency and performance hardening.",
       image: "/six-paths/preta.png",
-      tech: ["Performance Optimization", "Security", "System Design"],
+      tech: ["KV-Cache Routing", "Performance Optimization", "Security", "System Design"],
     },
     {
       id: "naraka",
@@ -160,7 +160,7 @@ export default function PortfolioComponent() {
       </div>
 
       {/* Main Content Area */}
-      <main className="relative z-10 pt-16">
+      <div className="relative z-10 pt-16">
         
         {/* Section 1: Pure Editorial Hero (No Images, High Impact Layout) */}
         <section className="min-h-[88vh] flex items-center px-margin-edge max-w-container-max mx-auto py-16 md:py-24" id="hero">
@@ -251,7 +251,7 @@ export default function PortfolioComponent() {
 
                     <div className="bg-[#fbf9f5] p-3 border border-[#747878]/20 flex justify-between items-center">
                       <span className="text-xs text-[#747878] uppercase">CORE DIRECTIVE</span>
-                      <span className="text-xs text-[#b41d11] font-bold">Backend, Distributed Systems &amp; Go</span>
+                      <span className="text-xs text-[#b41d11] font-bold">Backend, Distributed Systems &amp; LLM Inference</span>
                     </div>
 
                     {achievements && achievements.length > 0 && (
@@ -570,7 +570,7 @@ export default function PortfolioComponent() {
             </a>
           </div>
         </section>
-      </main>
+      </div>
 
       {/* Footer */}
       <footer className="bg-[#fbf9f5] border-t border-[#747878]/10 py-16 md:py-24">

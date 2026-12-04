@@ -2,10 +2,10 @@
   "profile": {
     "name": "Keerthan Poojary",
     "title": "Backend & Distributed Systems Engineer",
-    "specialty": "Go, distributed systems & cloud-scale backend engineering — with hands-on GenAI/ML tooling",
+    "specialty": "Go, distributed systems & LLM inference infrastructure — with cloud-scale backend engineering",
     "location": "Mumbai, India",
     "status": "Available for projects",
-    "bio": "Building fault-tolerant backend systems and distributed infrastructure — from cutting OLAP query latency 80% on a 140M-row migration to Go-based multi-node orchestration engines",
+    "bio": "Building fault-tolerant backend systems, distributed infrastructure, and LLM inference routing — from cutting OLAP query latency 80% on a 140M-row migration to Go-based multi-node orchestration and vLLM/Kubernetes tooling",
     "photo": "/keerthan.jpg",
     "timezone": "IST",
     "initials": "KP",
@@ -15,16 +15,19 @@
     "resumeUrl": "/Keerthan_Poojary_Resume.pdf"
   },
   "stack": [
-    { "name": "Go",          "cat": "Lang",     "simpleIcon": "siGo" },
-    { "name": "TypeScript",  "cat": "Lang",     "simpleIcon": "siTypescript" },
-    { "name": "Python",      "cat": "Lang",     "simpleIcon": "siPython" },
-    { "name": "PostgreSQL",  "cat": "DB",       "simpleIcon": "siPostgresql" },
-    { "name": "ClickHouse",  "cat": "DB",       "simpleIcon": "siClickhouse" },
-    { "name": "FastAPI",     "cat": "Backend",  "simpleIcon": "siFastapi" },
-    { "name": "Docker",      "cat": "DevOps",   "simpleIcon": "siDocker" },
-    { "name": "AWS",         "cat": "Cloud",    "simpleIcon": "siAmazonwebservices" },
-    { "name": "Next.js",     "cat": "Frontend", "simpleIcon": "siNextdotjs" },
-    { "name": "LangChain",   "cat": "AI",       "simpleIcon": "siLangchain" }
+    { "name": "Go",            "cat": "Lang",      "simpleIcon": "siGo" },
+    { "name": "TypeScript",    "cat": "Lang",      "simpleIcon": "siTypescript" },
+    { "name": "Python",        "cat": "Lang",      "simpleIcon": "siPython" },
+    { "name": "Kubernetes",    "cat": "Infra",     "simpleIcon": "siKubernetes" },
+    { "name": "vLLM / AIBrix", "cat": "Inference", "simpleIcon": null },
+    { "name": "llm-d",         "cat": "Inference", "simpleIcon": null },
+    { "name": "PostgreSQL",    "cat": "DB",        "simpleIcon": "siPostgresql" },
+    { "name": "ClickHouse",    "cat": "DB",        "simpleIcon": "siClickhouse" },
+    { "name": "FastAPI",       "cat": "Backend",   "simpleIcon": "siFastapi" },
+    { "name": "Docker",        "cat": "DevOps",    "simpleIcon": "siDocker" },
+    { "name": "AWS",           "cat": "Cloud",     "simpleIcon": "siAmazonwebservices" },
+    { "name": "Next.js",       "cat": "Frontend",  "simpleIcon": "siNextdotjs" },
+    { "name": "LangChain",     "cat": "AI",        "simpleIcon": "siLangchain" }
   ],
   "experience": [
     {
@@ -115,34 +118,48 @@
   "ossContributions": [
     {
       "id": "OSS-0",
-      "org": "Buildah (Containers / Podman)",
-      "role": "OCI Container Tooling (Go)",
-      "description": "Fixed a bug in buildah manifest push where failed registry pushes created empty digest files and incorrectly exited 0. Corrected error propagation in Go to ensure clean failure aborts without leaving corrupted digest files, backed by comprehensive Bats integration tests; merged into main.",
-      "link": "https://github.com/podman-container-tools/buildah/commits/main/?author=Thundercloud12"
+      "org": "vLLM AIBrix",
+      "role": "LLM Inference Gateway & Control Plane (Go)",
+      "description": "Contributed to vLLM's Kubernetes-native enterprise LLM inference control plane (AIBrix). Consolidated and modularized the ext-proc gateway test suite in Go by phase and topic to improve maintainability across inference routing plugins; merged into main (PR #3609).",
+      "link": "https://github.com/vllm-project/aibrix/commits/main/?author=Thundercloud12"
     },
     {
       "id": "OSS-1",
-      "org": "Apache DevLake",
-      "role": "Grafana IRM Plugin & Engineering Analytics",
-      "description": "Contributed and merged the full-stack Grafana IRM (Incident Response & Management) plugin into Apache DevLake — implementing backend Go data collectors, domain-layer mappings for DORA MTTR metrics, database schema migrations, and Config UI integration. Also authored data ingestion fixes including low-water-mark workflow lookback and PostgreSQL parity for Multi-AI analytics; 7 commits merged into main.",
-      "link": "https://github.com/apache/devlake/commits/main/?author=Thundercloud12"
+      "org": "llm-d",
+      "role": "Distributed LLM Inference Simulator & Router (Go)",
+      "description": "Contributed to the llm-d distributed LLM inference stack: clarified tokenizer mode selection and external vLLM render-service delegation in llm-d-inference-sim (PR #964, merged), and authored a Go fix in llm-d-router for approximate prefix-cache routing BlockSize handling.",
+      "link": "https://github.com/llm-d/llm-d-inference-sim/commits/main/?author=Thundercloud12"
     },
     {
       "id": "OSS-2",
-      "org": "Apache Camel K",
-      "role": "Kubernetes Integration Platform (Go)",
-      "description": "Contributed Go features and traits to Apache Camel K, the Kubernetes-native cloud integration platform. Implemented automated cert-manager TLS discovery in the Ingress trait to resolve ClusterIssuers/Issuers and auto-annotate Ingress objects for automated certificate management, added flags to bypass opinionated Quarkus observability dependencies, and authored controller-runtime unit test suites; 10 commits merged into main.",
-      "link": "https://github.com/apache/camel-k/commits/main/?author=Thundercloud12"
+      "org": "Buildah (Containers / Podman)",
+      "role": "OCI Container Tooling (Go)",
+      "description": "Authored and merged 2 Go bug fixes in Buildah: fixed manifest push so failed registry pushes abort cleanly without writing empty digest files or exiting 0 (PR #7137, with Bats integration tests), and fixed imagebuildah waitForStage to return true when a multi-stage build fails with an error (PR #7141).",
+      "link": "https://github.com/podman-container-tools/buildah/commits/main/?author=Thundercloud12"
     },
     {
       "id": "OSS-3",
-      "org": "Arc (Basekick-Labs)",
-      "role": "SQL-native Time-Series Database — PR #670",
-      "description": "Fixed Azure storage error handling in Go by replacing a hand-rolled error-unwrapping loop with the standard errors.As, correctly surfacing azcore.ResponseError from joined multi-errors. Added table-driven unit tests covering wrapped, joined, and string-fallback error cases; merged into main.",
-      "link": "https://github.com/basekick-labs/arc/pull/670"
+      "org": "Apache DevLake",
+      "role": "Grafana IRM Plugin & Engineering Analytics",
+      "description": "Contributed and merged 8+ PRs across Apache DevLake and its docs: built the full-stack Grafana IRM (Incident Response & Management) plugin (backend Go collectors, DORA MTTR mappings, schema migrations, Config UI, and documentation), integrated Claude Code into the Multi-AI Comparison dashboard, added PostgreSQL dashboard parity, and improved GitHub/Jira ingestion resilience.",
+      "link": "https://github.com/apache/devlake/commits/main/?author=Thundercloud12"
     },
     {
       "id": "OSS-4",
+      "org": "Apache Camel K",
+      "role": "Kubernetes Integration Platform (Go)",
+      "description": "Authored and merged 5 Go PRs in Apache Camel K: implemented cert-manager TLS auto-discovery in the Ingress trait, added ArkMQ/ActiveMQ Artemis operator queue Pipe bindings, added namespace-level default IntegrationProfile support, standardized global operator namespace defaults, and added flags to skip observability dependencies.",
+      "link": "https://github.com/apache/camel-k/commits/main/?author=Thundercloud12"
+    },
+    {
+      "id": "OSS-5",
+      "org": "Arc (Basekick-Labs)",
+      "role": "SQL-native Time-Series Database (Go)",
+      "description": "Contributed Go fixes across storage, clustering, and security: fixed Azure storage error unwrapping with errors.As (PR #670), added cluster manifest file deletion APIs, fixed MQTT subscriber TOCTOU race conditions, hardened SQL query validation, and preserved case sensitivity in RBAC table authorization.",
+      "link": "https://github.com/Basekick-Labs/arc/commits/main/?author=Thundercloud12"
+    },
+    {
+      "id": "OSS-6",
       "org": "DefinitelyTyped",
       "role": "Contributor",
       "description": "Authored and merged 5+ pull requests improving TypeScript type definitions in DefinitelyTyped, the canonical source for the @types npm scope powering type safety across thousands of JavaScript/TypeScript projects worldwide.",

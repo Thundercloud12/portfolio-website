@@ -1,0 +1,35 @@
+# Keerthan Poojary — Backend, Distributed Systems & LLM Inference Engineer
+
+> Portfolio of Keerthan Umesh Poojary (GitHub: Thundercloud12), based in Mumbai, India.
+> Website: https://portfolio.keerthanpoojary.tech
+> Resume: https://portfolio.keerthanpoojary.tech/Keerthan_Poojary_Resume.pdf
+> Email: poojarykeerthan163@gmail.com
+
+## Core Focus
+- **Languages:** Go (Golang), Python, TypeScript, C/C++, SQL, JavaScript
+- **LLM Inference & AI Systems:** vLLM, AIBrix, llm-d, KV-Cache / Approximate Prefix-Cache Routing, Tokenizer & Render-Service Integration, LangChain, LangGraph, RAG Pipelines
+- **Distributed Systems & Cloud:** Kubernetes, Docker, OCI Containers (Buildah), SSH Multi-Node Orchestration, AWS (EC2, S3, CloudFront)
+- **Databases & Data Engineering:** PostgreSQL, ClickHouse, DuckDB, Redis, OLAP Analytics Optimization, ETL & 140M+ Row Migrations
+
+## Open Source Contributions
+- **vLLM AIBrix (`vllm-project/aibrix`):** Consolidated and modularized the ext-proc LLM inference gateway test suite in Go by phase and topic (PR #3609, merged).
+- **llm-d (`llm-d/llm-d-inference-sim`, `llm-d/llm-d-router`):** Clarified tokenizer mode selection and external vLLM render-service delegation in `llm-d-inference-sim` (PR #964, merged), and contributed Go prefix-cache routing `BlockSize` fixes in `llm-d-router`.
+- **Buildah (`podman-container-tools/buildah`):** Authored 2 merged Go fixes — `manifest push --digestfile` error propagation with Bats integration tests (PR #7137) and `imagebuildah` `waitForStage` error handling (PR #7141).
+- **Apache DevLake (`apache/devlake`):** Authored 8+ merged PRs including the full-stack Grafana IRM plugin (Go collectors, DORA MTTR domain mappings, DB migrations, Config UI, and docs), Claude Code Multi-AI dashboard integration, PostgreSQL parity, and GitHub/Jira ingestion resilience.
+- **Apache Camel K (`apache/camel-k`):** Authored 5 merged Go PRs — cert-manager TLS auto-discovery in the Ingress trait, ArkMQ operator queue Pipe binding, namespace-level default `IntegrationProfile`, global operator namespace defaults, and observability skip flags.
+- **Arc (`Basekick-Labs/arc`):** Merged Go fixes across storage (`errors.As` for Azure), clustering (`DELETE /api/v1/cluster/files`), MQTT TOCTOU race conditions, SQL injection hardening, and RBAC case preservation.
+- **DefinitelyTyped:** Authored 5+ merged PRs improving TypeScript `@types/n3` definitions.
+
+## Experience
+- **Web Team Lead — TSEC Developers Club** (June 2025 – Present): Leading the web team maintaining and optimizing the club's Next.js platform and Vue.js membership drive infrastructure.
+- **Backend Intern — Jarnox** (August 2025 – July 2026): Migrated 140M+ rows from PostgreSQL to ClickHouse (cutting OLAP query latency by 80%), built FastAPI services, managed self-hosted infrastructure, and designed a Python + C++ low-latency trading execution engine.
+
+## Featured Projects
+- **Gruntdeck:** Clean-room reimplementation of Rundeck in Go with concurrent SSH-based multi-node job orchestration. (https://github.com/Thundercloud12/gruntdeck)
+- **Devs-Network:** Real-time collaborative coding rooms built with Next.js, WebSockets, and Redis. (https://devs-network.vercel.app/)
+- **RELIX:** FastAPI + DuckDB natural-language-to-SQL analytical engine powered by LangChain/LangGraph. (https://relix.keerthanpoojary.tech/)
+
+## Profiles
+- GitHub: https://github.com/Thundercloud12
+- LinkedIn: https://www.linkedin.com/in/keerthan-poojary-a33639255/
+- LeetCode: https://leetcode.com/u/Thunde/
