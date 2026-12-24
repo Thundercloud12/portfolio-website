@@ -1,36 +1,43 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Keerthan Poojary's portfolio
 
-## Getting Started
+Personal portfolio built with Next.js App Router. Profile, project and experience content lives in `lib/data.json`.
 
-First, run the development server:
+## Development
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
+pnpm install
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## SEO configuration
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `lib/site.ts`: production origin, search title and description. Update the origin here if the domain changes, and update the absolute links in `public/llms.txt`.
+- `app/layout.tsx`: shared metadata, social preview metadata and optional Google verification.
+- `app/page.tsx`: homepage canonical and JSON-LD describing the person, portfolio and projects. Keep structured data consistent with visible content.
+- `app/opengraph-image.tsx`: generated social preview image.
+- `app/robots.ts`: crawler access and sitemap discovery.
+- `app/sitemap.ts`: canonical search landing pages. Add new pages as they are published. Only add `lastModified` when it tracks substantive content changes; do not use the build time.
 
-## Learn More
+The sitemap focuses on the portfolio homepage. The linked resume PDF remains crawlable. `llms.txt` remains available as a supplemental file; it is not an SEO prerequisite.
 
-To learn more about Next.js, take a look at the following resources:
+## Connect Google Search Console
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. Open [Google Search Console](https://search.google.com/search-console) and add a **URL prefix** property for `https://portfolio.keerthanpoojary.tech/`.
+2. Choose **HTML tag** verification and copy only the `content` value from the supplied meta tag.
+3. Set `GOOGLE_SITE_VERIFICATION` to that value in the hosting project's production environment variables. For local checks, use an untracked `.env.local` file. Deploy again so Next.js includes the token in the generated HTML.
+4. Return to Search Console and click **Verify**.
+5. Under **Sitemaps**, submit `https://portfolio.keerthanpoojary.tech/sitemap.xml`.
+6. Inspect the homepage URL, run **Test live URL**, then **Request indexing**. Review the Pages and Performance reports as Google collects data.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+If a Domain property for `keerthanpoojary.tech` is already verified using DNS, it covers this subdomain too; the HTML token is unnecessary. Verification and indexing requests require access to the owner's Google account. This repository does not verify ownership or submit the sitemap automatically.
 
-## Deploy on Vercel
+After deployment, check `/robots.txt`, `/sitemap.xml`, the homepage canonical, and link previews. Validate the published homepage with [Google's Rich Results Test](https://search.google.com/test/rich-results) and the [Schema.org validator](https://validator.schema.org/). Use [PageSpeed Insights](https://pagespeed.web.dev/) for mobile performance; local builds do not establish real-user Core Web Vitals.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Validation
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+pnpm lint
+pnpm build
+```

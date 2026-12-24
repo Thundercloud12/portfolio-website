@@ -1,27 +1,13 @@
+import { notes } from "@/lib/notes";
 import type { MetadataRoute } from "next";
-
-const SITE_URL = "https://portfolio.keerthanpoojary.tech";
+import { SITE_URL } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const lastModified = new Date("2026-12-04");
+  // List search landing pages. Add lastModified only when a reliable content
+  // modification date is available; a build date does not indicate an edit.
   return [
-    {
-      url: SITE_URL,
-      lastModified,
-      changeFrequency: "weekly",
-      priority: 1.0,
-    },
-    {
-      url: `${SITE_URL}/Keerthan_Poojary_Resume.pdf`,
-      lastModified,
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
-      url: `${SITE_URL}/llms.txt`,
-      lastModified,
-      changeFrequency: "weekly",
-      priority: 0.6,
-    },
+    { url: SITE_URL },
+    { url: SITE_URL + "/blog" },
+    ...notes.map(({ slug }) => ({ url: SITE_URL + "/blog/" + slug })),
   ];
 }

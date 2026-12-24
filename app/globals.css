@@ -15,6 +15,8 @@
   --on-secondary: #ffffff;
 }
 
+html { scroll-padding-top: 4rem; }
+
 body {
   background-color: var(--background);
   color: var(--on-background);

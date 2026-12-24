@@ -41,7 +41,7 @@ type SocialItem = {
   href: string;
 };
 
-export default function PortfolioComponent() {
+export default function PortfolioComponent({ children }: { children: React.ReactNode }) {
   const { profile, experience, projects, ossContributions, achievements, socials } = portfolioData as unknown as {
     profile: typeof portfolioData.profile;
     experience: ExperienceItem[];
@@ -554,6 +554,8 @@ export default function PortfolioComponent() {
             </div>
           </div>
         </section>
+
+        {children}
 
         {/* Section 5: Pre-footer CTA */}
         <section className="py-section-gap px-margin-edge max-w-container-max mx-auto text-center border-t border-[#747878]/10">

@@ -1,0 +1,107 @@
+.paper {
+  background-color: #fffef8;
+  background-image: linear-gradient(#80a2bd24 1px, transparent 1px),
+    linear-gradient(90deg, #80a2bd24 1px, transparent 1px);
+  background-size: 22px 22px;
+  color: #223149;
+  border: 1px solid #a5a8a7;
+  box-shadow: 3px 4px 0 #e8e4da;
+}
+
+.sketch, .ink, .notebook h1, .notebook h2 {
+  font: 700 1.55rem/1.15 var(--hand), cursive;
+}
+
+.sketch {
+  container-type: inline-size;
+  text-align: center;
+  max-width: 490px;
+  margin-inline: auto;
+  padding-inline: 4px;
+  transform: rotate(-1deg);
+}
+
+.sketch > div, .sketch .ink {
+  font-size: clamp(17px, 6cqw, 32px);
+}
+
+.sketch span:is(.idle, .yellow, .blue, .green) {
+  display: block;
+  border: 1.6px solid;
+  padding: .15em .1em;
+  border-radius: 7% 12% 6% 10%;
+  min-width: 0;
+}
+
+.sketch .flex > :is(.yellow, .blue, .green) {
+  padding-inline: .6em;
+}
+
+.sketch span.idle {
+  background: #fffef9;
+  border-style: dashed;
+  color: #657284;
+}
+
+.yellow { background-color: #ffeb8e; }
+.blue { background-color: #bde3ff; }
+.ink { color: #225691; }
+
+.notebook {
+  font-size: clamp(1rem, 2vw, 1.125rem);
+  line-height: 1.85;
+  padding: clamp(1.25rem, 6vw, 5rem);
+  border-top: 3px solid #223149;
+}
+
+.notebook h1 {
+  font-size: clamp(2.6rem, 6vw, 4rem);
+  margin-block: 1.6rem 2rem;
+}
+
+.notebook h2 {
+  font-size: clamp(2rem, 4vw, 2.6rem);
+  margin-block: 2.5rem 1rem;
+}
+
+.notebook mark {
+  background: linear-gradient(-1deg, transparent 14%, #ffeb8e 14% 68%, transparent 68%);
+  color: inherit;
+}
+
+.notebook h2 mark {
+  background-image: linear-gradient(1deg, transparent 12%, #c7e6ff 12% 63%, transparent 63%);
+}
+
+.notebook p { margin-block: 1.2em; }
+.notebook figure {
+  margin: 2rem auto;
+  padding: 1.5rem 0;
+  border-block: 1px dashed #697889;
+}
+.notebook figcaption {
+  font-size: .9rem;
+  text-align: center;
+  line-height: 1.6;
+  margin-top: 1.25rem;
+}
+.notebook a { color: #225691; text-decoration: underline; }
+
+.green { background-color: #c7efcd; }
+
+.notebook figure button {
+  font-size: .95rem;
+  border: 1px solid #223149;
+  padding: .45rem 1rem;
+  background: #223149;
+  color: white;
+  cursor: pointer;
+}
+
+.notebook figure button:hover { text-decoration: underline; }
+.notebook figure button:disabled {
+  background: #fffef9;
+  color: #657284;
+  cursor: default;
+  text-decoration: none;
+}
